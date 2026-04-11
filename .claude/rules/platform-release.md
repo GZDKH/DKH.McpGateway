@@ -1,1 +1,1 @@
-../../../../libraries/DKH.Architecture/.claude/shared-rules/platform-release.md
+../../../../agents/DKH.AgentRules/.claude/shared-rules/platform-release.md

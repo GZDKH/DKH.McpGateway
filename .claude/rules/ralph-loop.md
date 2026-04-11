@@ -1,1 +1,1 @@
-../../../../libraries/DKH.Architecture/.claude/shared-rules/ralph-loop.md
+../../../../agents/DKH.AgentRules/.claude/shared-rules/ralph-loop.md

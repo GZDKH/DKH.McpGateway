@@ -1,1 +1,1 @@
-../../../../libraries/DKH.Architecture/.claude/shared-rules/docs-after-impl.md
+../../../../agents/DKH.AgentRules/.claude/shared-rules/docs-after-impl.md

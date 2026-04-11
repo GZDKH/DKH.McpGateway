@@ -1,1 +1,1 @@
-../../../../libraries/DKH.Architecture/.claude/shared-rules/commits.md
+../../../../agents/DKH.AgentRules/.claude/shared-rules/commits.md
