@@ -14,7 +14,7 @@
   <ItemGroup>
     <PackageVersion Include="DKH.Platform" Version="1.6.0"/>
     <PackageVersion Include="DKH.Platform.Core" Version="1.7.1"/>
-    <PackageVersion Include="DKH.Platform.Logging" Version="1.2.6"/>
+    <PackageVersion Include="DKH.Platform.Logging" Version="1.2.7"/>
     <PackageVersion Include="DKH.Platform.Grpc.Client" Version="1.7.1"/>
     <PackageVersion Include="DKH.Platform.Grpc.Common" Version="1.2.5"/>
     <PackageVersion Include="DKH.Platform.Http" Version="1.6.4"/>
