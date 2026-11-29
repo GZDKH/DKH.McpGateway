@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace DKH.McpGateway.Tests.Infrastructure;
+namespace DKH.McpGateway.IntegrationTests.Infrastructure;
 
 /// <summary>
 /// In-process host that boots the real MCP HTTP pipeline — API-key middleware, ingress policy,

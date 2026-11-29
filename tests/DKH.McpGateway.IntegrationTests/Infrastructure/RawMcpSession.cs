@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 
-namespace DKH.McpGateway.Tests.Infrastructure;
+namespace DKH.McpGateway.IntegrationTests.Infrastructure;
 
 /// <summary>
 /// Minimal raw JSON-RPC MCP client over HTTP. Each method is a single independent

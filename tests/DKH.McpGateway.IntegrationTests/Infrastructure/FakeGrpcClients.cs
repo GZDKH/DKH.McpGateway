@@ -1,9 +1,10 @@
 using DKH.ApiManagementService.Contracts.ApiManagement.Api.ApiKeyQuery.v1;
+using DKH.McpGateway.Tests.Infrastructure;
 using DKH.StorefrontService.Contracts.Storefront.Api.StorefrontCatalogManagement.v1;
 using DKH.StorefrontService.Contracts.Storefront.Api.StorefrontFeaturesManagement.v1;
 using DKH.StorefrontService.Contracts.Storefront.Models.Features.v1;
 
-namespace DKH.McpGateway.Tests.Infrastructure;
+namespace DKH.McpGateway.IntegrationTests.Infrastructure;
 
 /// <summary>
 /// Thread-safe fake API-key validation client: resolves each raw key through the supplied delegate.

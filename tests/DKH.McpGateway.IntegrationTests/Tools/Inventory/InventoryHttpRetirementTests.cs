@@ -1,6 +1,6 @@
 using DKH.ApiManagementService.Contracts.ApiManagement.Models.ApiKey.v1;
 
-namespace DKH.McpGateway.Tests.Tools.Inventory;
+namespace DKH.McpGateway.IntegrationTests.Tools.Inventory;
 
 public sealed class InventoryHttpRetirementTests
 {
