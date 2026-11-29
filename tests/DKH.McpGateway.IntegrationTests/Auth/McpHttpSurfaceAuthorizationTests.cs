@@ -1,7 +1,7 @@
 using System.Net;
 using DKH.ApiManagementService.Contracts.ApiManagement.Models.ApiKey.v1;
 
-namespace DKH.McpGateway.Tests.Auth;
+namespace DKH.McpGateway.IntegrationTests.Auth;
 
 /// <summary>
 /// Real HTTP-protocol credential matrix for issue #86: a storefront-scoped key reaches only the

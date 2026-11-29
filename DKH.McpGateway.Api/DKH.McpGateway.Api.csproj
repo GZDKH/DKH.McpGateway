@@ -3,6 +3,7 @@
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="DKH.McpGateway.IntegrationTests"/>
     <InternalsVisibleTo Include="DKH.McpGateway.Tests"/>
   </ItemGroup>
   <ItemGroup>
