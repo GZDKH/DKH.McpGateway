@@ -522,5 +522,5 @@ public class DeliveryToolTests
         json.GetProperty("declarationIds")[0].GetString().Should().Be(DeclarationId);
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }

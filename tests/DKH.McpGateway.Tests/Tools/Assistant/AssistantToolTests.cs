@@ -13,7 +13,7 @@ public sealed class AssistantToolTests
     private readonly AssistantChatService.AssistantChatServiceClient _client =
         Substitute.For<AssistantChatService.AssistantChatServiceClient>();
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 
     [Fact]
     public void AssistantToolSurface_DefinesOnlyConversationalSpecTools()

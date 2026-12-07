@@ -17,7 +17,7 @@ public sealed class InventoryHttpRetirementTests
         (await session.ListToolNamesAsync()).Should().Contain(["query_stock", "manage_reservation", "manage_stock", "manage_stock_alert"]);
         var outcome = await session.CallToolAsync(tool, new Dictionary<string, object?> { ["action"] = action });
         outcome.IsError.Should().BeFalse();
-        var json = JsonDocument.Parse(outcome.Text).RootElement;
+        var json = JsonElement.Parse(outcome.Text);
         json.GetProperty("success").GetBoolean().Should().BeFalse();
         json.GetProperty("error").GetString().Should().Contain("retired");
     }

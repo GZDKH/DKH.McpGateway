@@ -181,5 +181,5 @@ public class ManageTelegramSchedulingToolTests
         await act.Should().ThrowAsync<UnauthorizedAccessException>();
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }

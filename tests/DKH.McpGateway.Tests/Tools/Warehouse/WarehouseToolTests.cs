@@ -603,5 +603,5 @@ public class WarehouseToolTests
             .Where(e => e.StatusCode == StatusCode.Unavailable);
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
