@@ -1,0 +1,285 @@
+{
+  "evidence_state": "related_or_literal_evidence_found",
+  "queries": [
+    "dotnet11-toolchain",
+    "configure-nuget-restore",
+    "McpHttpSurfaceAuthorization"
+  ],
+  "repositories": [
+    {
+      "literal_matches": [
+        {
+          "line": 12,
+          "path": "docs/security-reviews/mcp153-counterparty-contract-20261119.json",
+          "query": "McpHttpSurfaceAuthorization"
+        },
+        {
+          "line": 60,
+          "path": "docs/security-reviews/mcp153-counterparty-contract-20261119.json",
+          "query": "McpHttpSurfaceAuthorization"
+        },
+        {
+          "line": 12,
+          "path": "tests/DKH.McpGateway.IntegrationTests/Auth/McpHttpSurfaceAuthorizationTests.cs",
+          "query": "McpHttpSurfaceAuthorization"
+        }
+      ],
+      "path": "/home/nuc/projects/gzdkh/gateways/DKH.McpGateway",
+      "ref": "origin/main",
+      "related_refs": [],
+      "related_worktrees": [],
+      "repo": "DKH.McpGateway",
+      "revision": "e056507b1a025a914c264dd9276ac4fa86cdac44",
+      "truncated": {
+        "literal_matches": false,
+        "related_refs": false,
+        "related_worktrees": false
+      }
+    },
+    {
+      "literal_matches": [
+        {
+          "line": 3,
+          "path": "ci-cd/gitlab/dotnet/toolchains.yml",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 9,
+          "path": "ci-cd/gitlab/infrastructure/runner-runtime.yml",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 183,
+          "path": "ci-cd/gitlab/tests/test_ci_selection.py",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 184,
+          "path": "ci-cd/gitlab/tests/test_ci_selection.py",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 10,
+          "path": "docs/en/infrastructure/dotnet-toolchains.md",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 15,
+          "path": "docs/en/infrastructure/dotnet-toolchains.md",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 41,
+          "path": "openspec/changes/pin-dotnet-toolchains/evidence/net11-default-checks.json",
+          "query": "dotnet11-toolchain"
+        },
+        {
+          "line": 111,
+          "path": "ci-cd/gitlab/infrastructure/configuration.yml",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 14,
+          "path": "ci-cd/gitlab/tests/test_docker_example_restore_auth.py",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 15,
+          "path": "ci-cd/gitlab/tests/test_docker_example_restore_auth.py",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 26,
+          "path": "ci-cd/gitlab/tests/test_docker_example_restore_auth.py",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 111,
+          "path": "ci-cd/gitlab/tests/test_docker_example_restore_auth.py",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 8,
+          "path": "docs/security-reviews/2026-11-23-shared-nuget-restore.json",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 8957,
+          "path": "scripts/catalog.json",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 8959,
+          "path": "scripts/catalog.json",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 8965,
+          "path": "scripts/catalog.json",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 9047,
+          "path": "scripts/catalog.json",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 109,
+          "path": "scripts/catalog.md",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 40,
+          "path": "scripts/docker/Dockerfile.example",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 60,
+          "path": "scripts/docker/Dockerfile.example",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 77,
+          "path": "scripts/docker/Dockerfile.example",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 105,
+          "path": "scripts/docker/README.md",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 6,
+          "path": "scripts/docker/configure-nuget-restore.sh",
+          "query": "configure-nuget-restore"
+        },
+        {
+          "line": 26,
+          "path": "ci-cd/gitlab/dotnet/native-admission.decisions.json",
+          "query": "McpHttpSurfaceAuthorization"
+        },
+        {
+          "line": 40,
+          "path": "ci-cd/gitlab/dotnet/native-admission.decisions.json",
+          "query": "McpHttpSurfaceAuthorization"
+        }
+      ],
+      "path": "/home/nuc/projects/gzdkh/infra/DKH.Infrastructure",
+      "ref": "origin/main",
+      "related_refs": [
+        {
+          "commit": "d1484987c1cd7297192549554b0471574d2ee2c2",
+          "name": "docs/173-dotnet11-delivery",
+          "updated_at": "2026-12-07 01:52:33 -0800"
+        },
+        {
+          "commit": "186e4cb86f7106fd4f48db5df6842afc1ebc4cb9",
+          "name": "origin/build/173-dotnet-toolchains",
+          "updated_at": "2026-12-06 03:33:33 -0800"
+        },
+        {
+          "commit": "d1484987c1cd7297192549554b0471574d2ee2c2",
+          "name": "origin/docs/173-dotnet11-delivery",
+          "updated_at": "2026-12-07 01:52:33 -0800"
+        }
+      ],
+      "related_worktrees": [
+        {
+          "HEAD": "d1484987c1cd7297192549554b0471574d2ee2c2",
+          "branch": "docs/173-dotnet11-delivery",
+          "worktree": "/home/nuc/projects/gzdkh/infra/DKH.Infrastructure/.worktrees/docs-173-dotnet11-delivery"
+        }
+      ],
+      "repo": "DKH.Infrastructure",
+      "revision": "c67b18bbbd56a9e1640d3e6d44bd822d1b052882",
+      "truncated": {
+        "literal_matches": false,
+        "related_refs": false,
+        "related_worktrees": false
+      }
+    },
+    {
+      "literal_matches": [
+        {
+          "line": 4,
+          "path": "ci/setup.yml",
+          "query": "dotnet11-toolchain"
+        }
+      ],
+      "path": "/home/nuc/projects/gzdkh/libraries/DKH.Platform",
+      "ref": "origin/main",
+      "related_refs": [
+        {
+          "commit": "74a7dbf5abde24d330923122e9b2a4cd721da557",
+          "name": "origin/build/173-dotnet-toolchains",
+          "updated_at": "2026-12-06 05:27:27 -0800"
+        },
+        {
+          "commit": "c30c6f628289ca94a1270d62b9b3e2fb159a9abe",
+          "name": "origin/fix/385-atomic-nuget-release",
+          "updated_at": "2026-07-16 13:50:58 +0000"
+        }
+      ],
+      "related_worktrees": [],
+      "repo": "DKH.Platform",
+      "revision": "6e4c07a3d47f2d9458be7adb37c0e5cb0e0e2f02",
+      "truncated": {
+        "literal_matches": false,
+        "related_refs": false,
+        "related_worktrees": false
+      }
+    }
+  ],
+  "required_decision": [
+    "new",
+    "extend",
+    "fix",
+    "integrate",
+    "no-op"
+  ],
+  "schema_version": 1,
+  "scope": "provided-repositories-at-named-git-ref",
+  "still_required": [
+    "inspect relevant matches and semantic equivalents",
+    "check GitLab issues and merge requests",
+    "check public contracts, events, packages, migrations, tests, and consumers",
+    "check additional repositories when the capability may cross boundaries"
+  ],
+  "summary": {
+    "literal_matches": 29,
+    "related_refs": 5,
+    "related_worktrees": 1,
+    "repos_checked": 3
+  },
+  "warning": "Zero literal matches are not proof that the capability is absent. Do not plan or code until the remaining checks support an explicit decision.",
+  "decision": "integrate",
+  "existing_implementation": {
+    "exact_matches": [
+      "Infrastructure immutable .dotnet11-toolchain and temporary authenticated restore helper"
+    ],
+    "related_capabilities": [
+      "Platform host, authentication/authorization/identity, gRPC, logging/telemetry reused"
+    ],
+    "contracts": [
+      "Existing producer contract packages, MCP tool/resource/prompt interfaces and HTTP/stdio routes unchanged"
+    ],
+    "platform_packages": [
+      "Existing CI-owned Platform1.9/Common1.5/Identity1.11 and all other versions retained"
+    ],
+    "data_model": [
+      "Stateless gateway; no database migrations"
+    ],
+    "consumers": [
+      "MCP clients retain canonical OAuth resource, tenant/default-admin rules and legacy trusted routes"
+    ],
+    "tests": [
+      "Complete unit and genuine HTTP integration projects, including allowed/denied/default-closed auth and inventory retirement"
+    ],
+    "active_issues_mrs": [
+      "Infrastructure#173 note151274; foreign dependency MRs212/211/205/200/199 preserved"
+    ],
+    "active_branches_worktrees": [
+      "Owned build/173-dotnet11-default; dirty primary AGENTS.md preserved"
+    ]
+  }
+}

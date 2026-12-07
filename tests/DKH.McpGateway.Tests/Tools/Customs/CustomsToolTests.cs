@@ -517,5 +517,5 @@ public sealed class CustomsToolTests
     }
 
     private static JsonElement Parse(string json)
-        => JsonDocument.Parse(json).RootElement;
+        => JsonElement.Parse(json);
 }

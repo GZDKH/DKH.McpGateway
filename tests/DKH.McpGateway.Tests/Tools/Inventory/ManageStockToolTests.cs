@@ -11,7 +11,7 @@ public sealed class ManageStockToolTests
     public async Task UnsupportedLegacyAction_IsExplicitlyRetiredAsync(string action)
     {
         var result = await ManageStockTool.ExecuteAsync(ApiKeyContextMocks.FullAccess(), action);
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.GetProperty("success").GetBoolean().Should().BeFalse();
         json.GetProperty("error").GetString().Should().Contain("retired").And.Contain("exact stock");
     }

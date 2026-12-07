@@ -26,7 +26,7 @@ public class CatalogResourcesTests
         var result = await CatalogResources.GetCatalogsAsync(
             _auth, StorefrontWorkspaceTestContext.HttpContextAccessor, client);
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.TryGetProperty("catalogs", out _).Should().BeTrue();
     }
 
@@ -61,7 +61,7 @@ public class CatalogResourcesTests
         var result = await CatalogResources.GetCategoriesAsync(
             _auth, StorefrontWorkspaceTestContext.HttpContextAccessor, client);
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.GetProperty("catalog").GetString().Should().Be("main-catalog");
 
         _ = client.Received(1).GetCategoryTreeAsync(
@@ -85,7 +85,7 @@ public class CatalogResourcesTests
             client,
             catalogSeoName: "electronics");
 
-        JsonDocument.Parse(result).RootElement.GetProperty("catalog").GetString()
+        JsonElement.Parse(result).GetProperty("catalog").GetString()
             .Should().Be("electronics");
     }
 
@@ -113,7 +113,7 @@ public class CatalogResourcesTests
             counterpartyClient,
             productSeoName: "widget");
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.GetProperty("name").GetString().Should().Be("Widget");
         json.GetProperty("code").GetString().Should().Be("W-001");
         json.GetProperty("seoName").GetString().Should().Be("widget");

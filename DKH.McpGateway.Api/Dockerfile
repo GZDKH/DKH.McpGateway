@@ -2,14 +2,14 @@
 # See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.0@sha256:529e320c926237e4e65460db697c580d8f83c0c573bb340e6846a7e8d46cb8bf AS base
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 USER $APP_UID
 WORKDIR /app
 EXPOSE 5013
 
 # This stage is used to build the service project
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.100@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS build
 ARG BUILD_CONFIGURATION=Release
 ENV DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \
     DOTNET_CLI_TELEMETRY_OPTOUT=1
@@ -30,11 +30,13 @@ WORKDIR /src
 COPY ["Directory.Packages.props", "."]
 COPY ["Directory.Build.props", "."]
 COPY ["project.props", "."]
+COPY ["global.json", "."]
 COPY ["nuget.config", "."]
 
 # Copy NuGet authentication scripts from service directory
 # These scripts are synced from DKH.Infrastructure via sync-docker-scripts.ps1
 COPY [".docker-scripts/configure-nuget-sources.sh", "/tmp/"]
+COPY [".docker-scripts/configure-nuget-restore.sh", "/tmp/"]
 COPY [".docker-scripts/configure-gitlab-nuget.sh", "/tmp/"]
 COPY [".docker-scripts/configure-github-nuget.sh", "/tmp/"]
 
@@ -45,34 +47,31 @@ RUN --mount=type=secret,id=cloudflare_ca \
         update-ca-certificates 2>/dev/null; \
     fi
 
-# Configure NuGet authentication using Docker secrets
-# Wrapper script reads secrets and calls modular scripts for GitHub + GitLab
-# Automatically falls back to global ~/.nuget/NuGet/NuGet.Config if secrets are empty
-RUN --mount=type=secret,id=github_nuget_username \
+# Restore authentication exists only within the secret-mounted restore command.
+COPY ["DKH.McpGateway.Api/DKH.McpGateway.Api.csproj", "DKH.McpGateway.Api/"]
+COPY ["DKH.McpGateway.Application/DKH.McpGateway.Application.csproj", "DKH.McpGateway.Application/"]
+RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
+    --mount=type=secret,id=github_nuget_username \
     --mount=type=secret,id=github_nuget_token \
     --mount=type=secret,id=gitlab_nuget_username \
     --mount=type=secret,id=gitlab_nuget_token \
-    bash /tmp/configure-nuget-sources.sh nuget.config
-
-COPY ["DKH.McpGateway.Api/DKH.McpGateway.Api.csproj", "DKH.McpGateway.Api/"]
-COPY ["DKH.McpGateway.Application/DKH.McpGateway.Application.csproj", "DKH.McpGateway.Application/"]
-RUN --mount=type=cache,target=/root/.nuget/packages,sharing=shared \
     RUNTIME_ID=$(if [ "$(uname -m)" = "aarch64" ] || [ "$(uname -m)" = "arm64" ]; then echo "linux-arm64"; else echo "linux-x64"; fi) && \
     if [ -f /usr/bin/protoc ]; then export PROTOBUF_PROTOC=/usr/bin/protoc; fi && \
-    dotnet restore "./DKH.McpGateway.Api/DKH.McpGateway.Api.csproj" -r $RUNTIME_ID /p:PublishReadyToRun=true
-# Preserve authenticated nuget.config before COPY overwrites it
-RUN cp nuget.config /tmp/nuget.config.auth
+    bash /tmp/configure-nuget-restore.sh /src/nuget.config "DKH.McpGateway.Api/DKH.McpGateway.Api.csproj" -r $RUNTIME_ID /p:PublishReadyToRun=true
 COPY . .
-RUN cp /tmp/nuget.config.auth nuget.config
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 WORKDIR "/src/DKH.McpGateway.Api"
-RUN --mount=type=cache,target=/root/.nuget/packages,sharing=shared \
+RUN --mount=type=cache,target=/root/.nuget/packages,sharing=locked \
+    --mount=type=secret,id=github_nuget_username \
+    --mount=type=secret,id=github_nuget_token \
+    --mount=type=secret,id=gitlab_nuget_username \
+    --mount=type=secret,id=gitlab_nuget_token \
     RUNTIME_ID=$(if [ "$(uname -m)" = "aarch64" ] || [ "$(uname -m)" = "arm64" ]; then echo "linux-arm64"; else echo "linux-x64"; fi) && \
     if [ -f /usr/bin/protoc ]; then export PROTOBUF_PROTOC=/usr/bin/protoc; fi && \
-    dotnet restore "./DKH.McpGateway.Api.csproj" -r $RUNTIME_ID /p:PublishReadyToRun=true && \
+    bash /tmp/configure-nuget-restore.sh /src/nuget.config "DKH.McpGateway.Api.csproj" -r $RUNTIME_ID /p:PublishReadyToRun=true && \
     dotnet publish "./DKH.McpGateway.Api.csproj" --no-restore -c $BUILD_CONFIGURATION -o /app/publish -r $RUNTIME_ID /p:UseAppHost=false /p:PublishReadyToRun=true
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)

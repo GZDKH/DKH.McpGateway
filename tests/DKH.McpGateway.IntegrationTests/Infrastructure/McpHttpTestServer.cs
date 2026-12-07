@@ -28,7 +28,7 @@ internal sealed class McpHttpTestServer : IAsyncDisposable
     internal const string AdminRole = "mcp-admin";
 
     private readonly WebApplication _app;
-    private readonly Dictionary<string, ValidateApiKeyResponse> _keys = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ValidateApiKeyResponse> _keys = [with(StringComparer.Ordinal)];
     private bool _mcpEnabled = true;
 
     private McpHttpTestServer()

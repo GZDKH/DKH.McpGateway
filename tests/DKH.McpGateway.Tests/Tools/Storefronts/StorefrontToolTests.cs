@@ -84,7 +84,7 @@ public class GetStorefrontToolTests
         Parse(result).GetProperty("error").GetString().Should().Contain("storefrontId or storefrontCode");
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
 
 #endregion
@@ -222,7 +222,7 @@ public class ManageStorefrontBrandingToolTests
             }));
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
 
 #endregion
@@ -421,7 +421,7 @@ public class ManageStorefrontCatalogsToolTests
             }));
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
 
 #endregion
@@ -660,7 +660,7 @@ public class ManageStorefrontDomainsToolTests
             }));
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
 
 #endregion
@@ -841,7 +841,7 @@ public class ManageStorefrontFeaturesToolTests
             }));
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
 
 #endregion
@@ -1049,7 +1049,7 @@ public class ManageStorefrontChannelsToolTests
             }));
     }
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }
 
 #endregion

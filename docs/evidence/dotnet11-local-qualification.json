@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "base_sha": "e056507b1a025a914c264dd9276ac4fa86cdac44",
+  "checks": {
+    "restore": {
+      "exit_code": 0
+    },
+    "release_build": {
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "format_verify": {
+      "exit_code": 0,
+      "note": "CLI reports workspace-load warning for solution containing existing Docker Compose project; all C# projects build with 0 warnings and errors."
+    },
+    "compiled_ci": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "build_and_integration_image": "mcr.microsoft.com/dotnet/sdk:11.0.100@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112",
+      "native_admission": "Original rules preserved; genuine IntegrationTests project selected"
+    },
+    "canonical_restore_helper": {
+      "producer": "Infrastructure c67b18bbbd56a9e1640d3e6d44bd822d1b052882",
+      "sha256": {
+        "configure-nuget-restore.sh": "a92bc9fe96c85ac6fd42d6b425bbb9d12b21e4a2680532c957cd0987116e8800",
+        "configure-nuget-sources.sh": "abfbdc12fafe83c0aa74fa8135dbc5ed50e3c59f71b516297876e1d7adedfef4"
+      },
+      "reused_identical_blob_regression": "analytics-reused-restore-tests.log: 2 tests / 54 shell scenarios pass"
+    },
+    "unit": {
+      "total": 1007,
+      "passed": 1007,
+      "failed": 0,
+      "skipped": 0,
+      "trx_sha256": "67b2e018b8ffe03dc8cbfc35b7c57e81ba9be1a2906572644efd60388630f7ad"
+    },
+    "integration": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "trx_sha256": "1ccd77d2b46920df20cdc60bfc032c4cfc4dee2881c6a250361ff3f98fe3da87"
+    }
+  },
+  "quality_changes": {
+    "CA2026_sites": 67,
+    "unused_usings_removed": 1,
+    "comparer_preserving_C15_collections": 1,
+    "assertions_and_JSON_arguments": "unchanged"
+  },
+  "input_sha256": {
+    ".docker-scripts/configure-nuget-sources.sh": "abfbdc12fafe83c0aa74fa8135dbc5ed50e3c59f71b516297876e1d7adedfef4",
+    ".dockerignore": "ab94ac45c178e3db8ffd4cce64147e1db0080c79c85a98b974a1753d945e1c37",
+    ".gitlab-ci.yml": "0bc2a721d4556261329b4d177ee10dd5034b5fd6ae25767cefd00de593831bdc",
+    "DKH.McpGateway.Api/Dockerfile": "58f2d5e48e7b7ecfd124a86974352dd69789906c26ec21ced56ce4694ae64a5f",
+    "Directory.Build.props": "0f9b6ee8fa291d195132e1b6d1acc1f2fd17e071acf51d449b64dda7d11d8e20",
+    "Directory.Packages.props": "968db2340a55144aad10af78158cf9259465aededd408f960e99ebcb9ab3abf8",
+    "README.md": "0b2beef522e4239da4f0110cd5394ca1c4b53f6af07da413706dce27211e8d5b",
+    "global.json": "bfaf40d1a86baeea39cde6300a5aaa9c55917256d4fade475ac7ffa3bd58bb58",
+    "project.props": "1e8d1705a37ff700f562803d8792f6e5fe1ee151430f0320059eca4d02604345",
+    "tests/DKH.McpGateway.IntegrationTests/Infrastructure/McpHttpTestServer.cs": "0b91cdbdc558319cfead62ee161722d845691bc8d4bd5d43fa7d552021393dd6",
+    "tests/DKH.McpGateway.IntegrationTests/Infrastructure/RawMcpSession.cs": "62fcaeff24193699c44f8efa9f843bdc4abb829f3373d6a3c9f3732ee999f733",
+    "tests/DKH.McpGateway.IntegrationTests/Tools/Inventory/InventoryHttpRetirementTests.cs": "f7ba321584421731106e595b8137444b1135485fd179dbd00272147c6b8157dc",
+    "tests/DKH.McpGateway.Tests/Resources/CatalogResourcesTests.cs": "d17efa4d049bcd0d67b3d313af52482215677dfdc67f5b271cd143b1c68aac9f",
+    "tests/DKH.McpGateway.Tests/Resources/ReferenceResourcesTests.cs": "8376cc81073311fa219ce6b1ab5fedb4f70073742445edfd3fa4a591abe8459b",
+    "tests/DKH.McpGateway.Tests/Resources/StorefrontResourcesTests.cs": "ebb52dc93f62ad912c486906936013c4c1d978b222f81a038fb76baa8c790545",
+    "tests/DKH.McpGateway.Tests/Tools/Assistant/AssistantToolTests.cs": "51204749412dc00692047dd214a53d6760a85cd5ffb6f00d757b994f208b3a0f",
+    "tests/DKH.McpGateway.Tests/Tools/Broadcast/BroadcastToolTests.cs": "a1f3896b336cdaa7851eefa7507e78ee0bc6c18fb6ac586389c0c45472b29d03",
+    "tests/DKH.McpGateway.Tests/Tools/Cart/CartToolTests.cs": "d047cbe7489eba0575cf0c62c09e7b728866025752c82b59ef4867ecd2454f30",
+    "tests/DKH.McpGateway.Tests/Tools/Categories/ManageCategoryToolTests.cs": "5e49485a25adb3c8c00048ec1d371b9d980f892196d6f09d1f88b20d906f596f",
+    "tests/DKH.McpGateway.Tests/Tools/Customs/CustomsToolTests.cs": "b17bb2b19bd68a82f798da9d76bf8e958641b14ca580b2b7f4e36832f376d7af",
+    "tests/DKH.McpGateway.Tests/Tools/DataExchange/CustomerDataToolTests.cs": "6dab4a1fdc442f4204bcf1b891bb22a6512994ef62571714616738fa7d85d8bb",
+    "tests/DKH.McpGateway.Tests/Tools/DataExchange/OrderDataToolTests.cs": "82f55d997c14f3350cb936a3fcb8016c9b94016dff6b71cc0b91f37aced15e1f",
+    "tests/DKH.McpGateway.Tests/Tools/DataExchange/ProductCatalogDataToolTests.cs": "15773b74924ae4a28bb30a6c560ff0396dcf83daa91f66118d90b77e593c3d94",
+    "tests/DKH.McpGateway.Tests/Tools/DataExchange/ReferenceDataToolTests.cs": "4d23ef7fb59b7e295a24fbcbe5bee708da9019b9b47454d89ae2a3abe221d2d0",
+    "tests/DKH.McpGateway.Tests/Tools/DataExchange/ReviewDataToolTests.cs": "8bcd2b24b54ccbb0424de18d61784f0243741a5339acf622b4dfb0b6cf8ef4cc",
+    "tests/DKH.McpGateway.Tests/Tools/Delivery/DeliveryToolTests.cs": "0903fe2825629bafbd82eaa71ff66c9e6ab22c84cbc0a1404ee2e7445fb40efa",
+    "tests/DKH.McpGateway.Tests/Tools/Inventory/ManageStockAlertToolTests.cs": "bc87f7e1f317201b2d43cc606989dd7f003a63fc2dde188bf19b3fe681c23972",
+    "tests/DKH.McpGateway.Tests/Tools/Inventory/ManageStockToolTests.cs": "138be661e60a95ff2172ce5f0775efcd7548113ac6e8b4351c87fa2622eb11ce",
+    "tests/DKH.McpGateway.Tests/Tools/Inventory/QueryStockToolTests.cs": "ba517c414e70587d1478b61b41fe868d1707ddd462f922f86a48bb57bf17cef9",
+    "tests/DKH.McpGateway.Tests/Tools/Logistics/LogisticsToolTests.cs": "ab6cfe8b1d617efafd6ca456c2dd145c3c92515ee32c20b056781aa02e87787c",
+    "tests/DKH.McpGateway.Tests/Tools/Media/MediaToolTests.cs": "9b331aec105cb64e963a1f159895994ce02df2d8b1802b63a086a7fc7aabb459",
+    "tests/DKH.McpGateway.Tests/Tools/Notifications/NotificationToolTests.cs": "6763ff17a5465481818488285135bd61087c15a5a3d8252b3950fcfc606930d1",
+    "tests/DKH.McpGateway.Tests/Tools/Orders/OrderToolTests.cs": "0a12d2b6f38d14fe054e31b7e4a67d6399128babe91f735844c5078b7ce8229f",
+    "tests/DKH.McpGateway.Tests/Tools/Payment/PaymentToolTests.cs": "3449d42db683988215ff5ea9b7e0a6bc5f6b7370f70aa4954a9af91ec8fa338b",
+    "tests/DKH.McpGateway.Tests/Tools/Print/PrintToolTests.cs": "7a8f553fc9286f139fef66a20e782354badc43e8b6af2836ae81960abe105d1b",
+    "tests/DKH.McpGateway.Tests/Tools/Procurement/ProcurementToolTests.cs": "93420eec84debabf33236c56f1822c2561ea42467eb32493062038a2d583f674",
+    "tests/DKH.McpGateway.Tests/Tools/ProductAttributes/ProductAttributeToolTests.cs": "f0010aa3a820b8dccf35626ad6240cbec45ed6876a04aaf46ccd1e7ec832ef9a",
+    "tests/DKH.McpGateway.Tests/Tools/ProductRequest/ProductRequestToolTests.cs": "1970244900db0a201069224479f2781eea37dec3f068370a20ea0d89547fa299",
+    "tests/DKH.McpGateway.Tests/Tools/Products/GetProductToolTests.cs": "a5895a8b5718438c16b68e1f6c5f516b48e439657a9fc7b6c0f7206d928323d7",
+    "tests/DKH.McpGateway.Tests/Tools/Products/ManageProductToolTests.cs": "b580cf08c2e61d48ce6f0edbc8db6af3b957b72813d572c2860532f8a5e81bfa",
+    "tests/DKH.McpGateway.Tests/Tools/Products/SearchProductsToolTests.cs": "83b57ad96c40ef0d6f951861cade6b05420ba82aa1d3e05539e1187d914e6b96",
+    "tests/DKH.McpGateway.Tests/Tools/References/ReferenceManageToolTests.cs": "73efe3302bae4b72431d313e422b0d2908c13531d1074933a2971d6d42643ba6",
+    "tests/DKH.McpGateway.Tests/Tools/Reviews/ReviewToolTests.cs": "fa956122790aa7f1777a68a039c696ebdf2cd3c98771e29170e5250cd27b4aa1",
+    "tests/DKH.McpGateway.Tests/Tools/Specifications/SpecificationToolTests.cs": "c32eb3d888cd6c8176cd32e572311042cf24d917611214e9460546d08dad4695",
+    "tests/DKH.McpGateway.Tests/Tools/StorefrontPublic/StorefrontRecommendProductsToolTests.cs": "60f8de0e817a09bb284975c874f5cbd3f9293442906e603e2c650ba1fc0aaafa",
+    "tests/DKH.McpGateway.Tests/Tools/Storefronts/ListStorefrontsToolTests.cs": "5417e0152e17c79fde83e88688fa5e0d2e27fbbc9176fa629f304a04777a6217",
+    "tests/DKH.McpGateway.Tests/Tools/Storefronts/ManageStorefrontToolTests.cs": "8f8007b725a36b73a6cc34ffe4cb27acd383df0b7c736d0c4f0d12c8deb7da73",
+    "tests/DKH.McpGateway.Tests/Tools/Storefronts/StorefrontToolTests.cs": "a963ac2812524407f079d348dd10afef8d05e5761c2a4bc983ac6be8504eea8e",
+    "tests/DKH.McpGateway.Tests/Tools/Subscription/SubscriptionToolTests.cs": "ae06be77c1692a69aca49bd24607389b861aefb6a35857cf6f8db7b0ab81812b",
+    "tests/DKH.McpGateway.Tests/Tools/Telegram/ManageTelegramBotToolTests.cs": "1b522ff6323459d47de560450f8316942f207e630f6827d40d6819d19512c5e8",
+    "tests/DKH.McpGateway.Tests/Tools/Telegram/ManageTelegramChannelsToolTests.cs": "2353e745a2f210c2ebac6733357e55f5368d47b90a89b463deaabd1bbe8e5db7",
+    "tests/DKH.McpGateway.Tests/Tools/Telegram/ManageTelegramManagerGroupsToolTests.cs": "a0305ce7e993d3ffa0067a896fccd446ab4817bb0659c4dc9f47bed41f602cdc",
+    "tests/DKH.McpGateway.Tests/Tools/Telegram/ManageTelegramSchedulingToolTests.cs": "049d601faa0b7179e702356954fa9837f043917b6409d4a74ab300bebaf19317",
+    "tests/DKH.McpGateway.Tests/Tools/Variants/VariantToolTests.cs": "d4fccfcf90999e3ecc84104d96f23a94f136aff239e5fa9ccd1e9483c8b17639",
+    "tests/DKH.McpGateway.Tests/Tools/Warehouse/WarehouseToolTests.cs": "aca1e32c76edc8083dc7c833f731300b006edf46979d43b7099a458665cbd52b",
+    ".docker-scripts/configure-nuget-restore.sh": "a92bc9fe96c85ac6fd42d6b425bbb9d12b21e4a2680532c957cd0987116e8800"
+  },
+  "pending": [
+    "Effective property capture",
+    "Exact-source Docker build/runtime inspection",
+    "Full canonical qualification/current-head reviews/MR/main/runtime/cleanup"
+  ]
+}
