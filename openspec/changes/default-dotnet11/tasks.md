@@ -1,7 +1,7 @@
 ## 1. Implement and verify
 
-- [ ] 1.1 Pin toolchains and verify build/format and effective properties.
-- [ ] 1.2 Preserve MCP boundaries and pass complete tests, Docker/runtime inspection and compiled CI validation.
+- [x] 1.1 Pin toolchains and verify build/format and effective properties.
+- [x] 1.2 Preserve MCP boundaries and pass complete tests, Docker/runtime inspection and compiled CI validation.
 
 ## 2. Deliver
 

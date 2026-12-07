@@ -9,7 +9,7 @@
     ".docker-scripts/configure-nuget-sources.sh": "95b13dd53d12a3bfa24a233decd1abf5db63a29f",
     ".dockerignore": "756c4a6029961c25c7ef023d28f8cc72f75cd74b",
     "DKH.McpGateway.Api/Dockerfile": "d683103159ee0bb0b2faabb774875a0d0c68e1fa",
-    "docs/evidence/dotnet11-local-qualification.json": "60baa1125a290d5075b126457dd779647f34b5f4",
+    "docs/evidence/dotnet11-local-qualification.json": "8b0e0a3754fb785a3eb57a2c9169f5855d19617d",
     "openspec/changes/default-dotnet11/existing-implementation.json": "1f1da74267fada1d6cc81360b16907cb743a7d2a",
     "tests/DKH.McpGateway.IntegrationTests/Infrastructure/McpHttpTestServer.cs": "35e143459afcdfdd3b88e059e49a9cc45860893d",
     "tests/DKH.McpGateway.IntegrationTests/Infrastructure/RawMcpSession.cs": "a2e8b3c71c6638180782bceff058418a58b0e60b",
@@ -125,7 +125,7 @@
     {
       "name": "Secret-mounted Docker restore and toolchain",
       "result": "passed",
-      "evidence": "Both restore stages retain all four GitHub/GitLab username/token secret mounts and call the exact Infrastructure c67b18bb temporary0600-config helper. Trap and cleanup cover success/failure, with identical-helper 54-case regression reused. No authenticated config persisted in an image layer; final nonroot USER and port preserved. Immutable SDK/runtime pins and CI lint verified; actual Docker build/runtime inspection remains pending in local qualification evidence."
+      "evidence": "Both restore stages retain all four GitHub/GitLab username/token secret mounts and call the exact Infrastructure c67b18bb temporary0600-config helper. Trap and cleanup cover success/failure, with identical-helper 54-case regression reused. No authenticated config persisted in an image layer; final nonroot USER and port preserved. Immutable SDK/runtime pins and CI lint verified; actual Docker build from c7d9af8928bdb2f5636315edc584663b7f1d36d8 passed. Read-only/network-none image inspection confirms net11.0 and .NET/ASP.NET11.0.0, with no authenticated restore config in the runtime image. Temporary build context/credential directories were removed. See docs/evidence/dotnet11-local-qualification.json."
     }
   ]
 }

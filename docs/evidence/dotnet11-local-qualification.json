@@ -27,7 +27,8 @@
         "configure-nuget-restore.sh": "a92bc9fe96c85ac6fd42d6b425bbb9d12b21e4a2680532c957cd0987116e8800",
         "configure-nuget-sources.sh": "abfbdc12fafe83c0aa74fa8135dbc5ed50e3c59f71b516297876e1d7adedfef4"
       },
-      "reused_identical_blob_regression": "analytics-reused-restore-tests.log: 2 tests / 54 shell scenarios pass"
+      "reused_identical_blob_regression": "analytics-reused-restore-tests.log: 2 tests / 54 shell scenarios pass",
+      "actual_image_build": "PASS exact source c7d9af8928bdb2f5636315edc584663b7f1d36d8"
     },
     "unit": {
       "total": 1007,
@@ -42,6 +43,65 @@
       "failed": 0,
       "skipped": 0,
       "trx_sha256": "1ccd77d2b46920df20cdc60bfc032c4cfc4dee2881c6a250361ff3f98fe3da87"
+    },
+    "effective_projects": {
+      "DKH.McpGateway.Api/DKH.McpGateway.Api.csproj": {
+        "TargetFramework": "net11.0",
+        "LangVersion": "15.0",
+        "AnalysisLevel": "11.0-recommended",
+        "NETCoreSdkVersion": "11.0.100"
+      },
+      "DKH.McpGateway.Application/DKH.McpGateway.Application.csproj": {
+        "TargetFramework": "net11.0",
+        "LangVersion": "15.0",
+        "AnalysisLevel": "11.0-recommended",
+        "NETCoreSdkVersion": "11.0.100"
+      },
+      "tests/DKH.McpGateway.IntegrationTests/DKH.McpGateway.IntegrationTests.csproj": {
+        "TargetFramework": "net11.0",
+        "LangVersion": "15.0",
+        "AnalysisLevel": "11.0-recommended",
+        "NETCoreSdkVersion": "11.0.100"
+      },
+      "tests/DKH.McpGateway.Tests/DKH.McpGateway.Tests.csproj": {
+        "TargetFramework": "net11.0",
+        "LangVersion": "15.0",
+        "AnalysisLevel": "11.0-recommended",
+        "NETCoreSdkVersion": "11.0.100"
+      }
+    },
+    "docker_image": {
+      "sha": "c7d9af8928bdb2f5636315edc584663b7f1d36d8",
+      "tag": "dkh-mcpgateway:net11-01a245f8-c7d9af8",
+      "image_id": "sha256:8e767ce6486d088494a714c664151efbe5aaa8ec80d5a48942a4c57cd9cf0c09",
+      "network": "none",
+      "read_only": true,
+      "installed_runtimes": [
+        "Microsoft.AspNetCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+        "Microsoft.NETCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+      ],
+      "runtime_config": {
+        "runtimeOptions": {
+          "tfm": "net11.0",
+          "frameworks": [
+            {
+              "name": "Microsoft.NETCore.App",
+              "version": "11.0.0"
+            },
+            {
+              "name": "Microsoft.AspNetCore.App",
+              "version": "11.0.0"
+            }
+          ],
+          "configProperties": {
+            "System.GC.Server": true,
+            "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+            "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false
+          }
+        }
+      },
+      "credential_config_absent": true,
+      "application_started": false
     }
   },
   "quality_changes": {
@@ -109,8 +169,7 @@
     ".docker-scripts/configure-nuget-restore.sh": "a92bc9fe96c85ac6fd42d6b425bbb9d12b21e4a2680532c957cd0987116e8800"
   },
   "pending": [
-    "Effective property capture",
-    "Exact-source Docker build/runtime inspection",
-    "Full canonical qualification/current-head reviews/MR/main/runtime/cleanup"
-  ]
+    "Exact-source full canonical qualification/current-head independent reviews/MR/main/deployed runtime/owned cleanup"
+  ],
+  "source_sha": "c7d9af8928bdb2f5636315edc584663b7f1d36d8"
 }
