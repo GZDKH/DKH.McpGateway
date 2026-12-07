@@ -28,7 +28,7 @@ public class ReferenceResourcesTests : IDisposable
 
         var result = await ReferenceResources.GetCountriesAsync(client, _cache);
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.TryGetProperty("countries", out _).Should().BeTrue();
     }
 
@@ -66,7 +66,7 @@ public class ReferenceResourcesTests : IDisposable
 
         var result = await ReferenceResources.GetCountryByCodeAsync(client, _cache, countryCode: "US");
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.GetProperty("code").GetString().Should().Be("US");
         json.GetProperty("code3").GetString().Should().Be("USA");
     }
@@ -82,7 +82,7 @@ public class ReferenceResourcesTests : IDisposable
 
         var result = await ReferenceResources.GetCurrenciesAsync(client, _cache);
 
-        JsonDocument.Parse(result).RootElement
+        JsonElement.Parse(result)
             .TryGetProperty("currencies", out _).Should().BeTrue();
     }
 
@@ -97,7 +97,7 @@ public class ReferenceResourcesTests : IDisposable
 
         var result = await ReferenceResources.GetLanguagesAsync(client, _cache);
 
-        JsonDocument.Parse(result).RootElement
+        JsonElement.Parse(result)
             .TryGetProperty("languages", out _).Should().BeTrue();
     }
 

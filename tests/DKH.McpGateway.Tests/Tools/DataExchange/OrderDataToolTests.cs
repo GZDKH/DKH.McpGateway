@@ -192,5 +192,5 @@ public class OrderDataToolTests
             Arg.Any<OrderDx.GetImportTemplateRequest>(), Arg.Any<Metadata>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>())
         .Returns(GrpcTestHelpers.CreateAsyncUnaryCall(r));
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 }

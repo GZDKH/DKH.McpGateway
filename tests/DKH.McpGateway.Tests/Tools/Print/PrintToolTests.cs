@@ -14,7 +14,7 @@ public class PrintToolTests
     private static readonly string JobId = Guid.NewGuid().ToString();
     private static readonly string LocationId = Guid.NewGuid().ToString();
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement;
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 
     // ---- get_print_job ----
 

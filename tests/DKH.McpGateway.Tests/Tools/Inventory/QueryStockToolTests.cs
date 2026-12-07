@@ -19,7 +19,7 @@ public sealed class QueryStockToolTests
             AvailabilityDigest = "opaque-owner-digest",
             StockId = new(InventoryToolFixture.HoldId),
         });
-        var result = JsonDocument.Parse(await f.QueryAsync("check_availability", 2)).RootElement;
+        var result = JsonElement.Parse(await f.QueryAsync("check_availability", 2));
         result.GetProperty("availableQuantity").GetInt32().Should().Be(available);
         result.GetProperty("isAvailable").GetBoolean().Should().Be(expected);
         f.Transport.Calls.Should().ContainSingle();

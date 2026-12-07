@@ -31,3 +31,11 @@ GITHUB_NUGET_TOKEN
 *.secrets
 LICENSE
 README.md
+
+**/.env.*
+**/.worktrees
+**/.codex-worktrees
+**/.agents
+**/.codex
+GITLAB_NUGET_USERNAME
+GITLAB_NUGET_TOKEN

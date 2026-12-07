@@ -29,7 +29,7 @@ public class StorefrontResourcesTests
             StorefrontWorkspaceTestContext.HttpContextAccessor,
             client);
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.TryGetProperty("storefronts", out _).Should().BeTrue();
         json.GetProperty("totalCount").GetInt32().Should().Be(0);
     }
@@ -102,7 +102,7 @@ public class StorefrontResourcesTests
             featuresClient,
             storefrontCode: "main");
 
-        var json = JsonDocument.Parse(result).RootElement;
+        var json = JsonElement.Parse(result);
         json.GetProperty("code").GetString().Should().Be("main");
         json.GetProperty("name").GetString().Should().Be("Main Store");
     }
@@ -152,8 +152,8 @@ public class StorefrontResourcesTests
             featuresClient,
             "main");
 
-        JsonDocument.Parse(first).RootElement.GetProperty("name").GetString().Should().Be("First workspace");
-        JsonDocument.Parse(second).RootElement.GetProperty("name").GetString().Should().Be("Second workspace");
+        JsonElement.Parse(first).GetProperty("name").GetString().Should().Be("First workspace");
+        JsonElement.Parse(second).GetProperty("name").GetString().Should().Be("Second workspace");
         _ = crudClient.Received(2).GetByCodeAsync(
             Arg.Any<SfCrud.GetStorefrontByCodeRequest>(),
             Arg.Any<Metadata>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>());

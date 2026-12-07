@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "delivery_owner": "01a245f8-393f-7443-a496-f172c72c3a4e",
+  "stage": "implementation",
+  "task_file": "tasks.md",
+  "next_action": "Complete exact-source full qualification, independent reviews and required MR/main/deployed runtime verification and owned cleanup.",
+  "tasks": {
+    "1.1": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/dotnet11-local-qualification.json"
+        }
+      ]
+    },
+    "1.2": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/dotnet11-local-qualification.json"
+        }
+      ]
+    },
+    "2.1": {
+      "state": "pending",
+      "reason": "Verification pending."
+    },
+    "2.2": {
+      "state": "pending",
+      "reason": "Verification pending."
+    }
+  }
+}
