@@ -27,7 +27,6 @@
   <ItemGroup>
     <PackageVersion Include="ModelContextProtocol" Version="1.4.2"/>
     <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="1.4.2"/>
-    <PackageVersion Include="Microsoft.OpenApi" Version="2.13.1"/>
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="DKH.ProductCatalogService.Contracts" Version="6.7.0"/>

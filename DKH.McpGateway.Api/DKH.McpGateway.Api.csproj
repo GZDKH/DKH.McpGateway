@@ -30,7 +30,6 @@
     <PackageReference Include="ModelContextProtocol"/>
     <PackageReference Include="ModelContextProtocol.AspNetCore"/>
     <PackageReference Include="Microsoft.Bcl.Cryptography"/>
-    <PackageReference Include="Microsoft.OpenApi"/>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="DKH.ProductCatalogService.Contracts"/>
