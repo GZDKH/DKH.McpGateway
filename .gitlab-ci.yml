@@ -1,6 +1,6 @@
 include:
   - project: 'gzdkh/agents/DKH.AgentRules'
-    ref: 'f8712ed984432770aa45bc4dd52b4721eeea9f19'
+    ref: '1a3a817cee7d89089319a36ed7c9fde636863d50'
     file: '/ci/openspec-evidence.gitlab-ci.yml'
   - project: 'gzdkh/infra/DKH.Infrastructure'
     file: '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
