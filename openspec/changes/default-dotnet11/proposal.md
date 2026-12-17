@@ -4,7 +4,7 @@ Infrastructure#173 requires maintained .NET projects to default to .NET11/C#15. 
 
 ## What Changes
 
-Pin SDK11.0.100 without roll-forward/prereleases, net11.0/C#15/analyzers11, immutable shared CI and SDK/runtime image profiles, exact EF tooling and TestHost11 for the existing HTTP integration suite. Reuse Infrastructure's temporary authenticated restore helper in both Docker restore stages. Retain the exact ordinal comparer through C#15 collection arguments in the HTTP fixture key map. Use .NET11 JsonElement.Parse in the 67 test parse sites flagged by CA2026, removing undisposed JsonDocument owners while preserving existing JSON arguments and assertions; remove one compiler-detected unused using.
+Pin SDK11.0.101 without roll-forward/prereleases, net11.0/C#15/analyzers11, immutable shared CI and SDK/runtime image profiles, exact EF tooling and TestHost11 for the existing HTTP integration suite. Reuse Infrastructure's temporary authenticated restore helper in both Docker restore stages. Retain the exact ordinal comparer through C#15 collection arguments in the HTTP fixture key map. Use .NET11 JsonElement.Parse in the 67 test parse sites flagged by CA2026, removing undisposed JsonDocument owners while preserving existing JSON arguments and assertions; remove one compiler-detected unused using.
 
 ## Capabilities
 
