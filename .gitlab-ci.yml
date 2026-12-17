@@ -8,6 +8,9 @@ include:
     ref: '1ed18ee80bb8cadf0c270e92b31b14c4d563379e'
     file: '/ci-cd/gitlab/dotnet-service.gitlab-ci.yml'
 
+.dotnet11-toolchain:
+  image: mcr.microsoft.com/dotnet/sdk:11.0.101@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01
+
 .dotnet-build:
   image: !reference [.dotnet11-toolchain, image]
   variables:
