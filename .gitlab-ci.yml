@@ -14,7 +14,7 @@ include:
 .dotnet-build:
   image: !reference [.dotnet11-toolchain, image]
   variables:
-    DKH_DOTNET_EF_VERSION: "11.0.0"
+    DKH_DOTNET_EF_VERSION: "11.0.1"
 
 variables:
   COMPOSE_SERVICE_NAME: "mcp-gateway"
