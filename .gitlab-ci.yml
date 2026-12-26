@@ -5,7 +5,7 @@ include:
   - project: 'gzdkh/infra/DKH.Infrastructure'
     file: '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: '1ed18ee80bb8cadf0c270e92b31b14c4d563379e'
+    ref: '8d8eccc719dd1d027c0cc6c9fe2dafcb8f53a9a2'
     file: '/ci-cd/gitlab/dotnet-service.gitlab-ci.yml'
 
 .dotnet11-toolchain:
