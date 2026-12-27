@@ -29,7 +29,7 @@
     <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="1.4.2"/>
   </ItemGroup>
   <ItemGroup>
-    <PackageVersion Include="DKH.ProductCatalogService.Contracts" Version="6.12.0"/>
+    <PackageVersion Include="DKH.ProductCatalogService.Contracts" Version="6.13.0"/>
     <PackageVersion Include="DKH.ReferenceService.Contracts" Version="3.2.0"/>
     <PackageVersion Include="DKH.OrderService.Contracts" Version="1.41.0"/>
     <PackageVersion Include="DKH.StorefrontService.Contracts" Version="2.108.0"/>
@@ -55,7 +55,7 @@
     <PackageVersion Include="DKH.ProductRequestService.Contracts" Version="1.0.0"/>
     <PackageVersion Include="DKH.BroadcastService.Contracts" Version="1.1.0"/>
     <PackageVersion Include="DKH.PrintService.Contracts" Version="0.2.0"/>
-    <PackageVersion Include="DKH.MediaService.Contracts" Version="1.13.0"/>
+    <PackageVersion Include="DKH.MediaService.Contracts" Version="1.14.0"/>
     <PackageVersion Include="DKH.NotificationService.Contracts" Version="1.7.0"/>
   </ItemGroup>
   <ItemGroup>
