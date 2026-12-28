@@ -1,0 +1,111 @@
+{
+  "issue": "gzdkh/gateways/DKH.McpGateway#40",
+  "base_sha": "70fa57f55bd6bd156f35648a2d9727cffb50e0f6",
+  "central_versions_blob": "3a09c17600d472addd6eeffc185040279118724d",
+  "sdk": "11.0.101",
+  "framework": "net11.0",
+  "solution": "DKH.McpGateway.slnx",
+  "checks": [
+    "dotnet restore DKH.McpGateway.slnx --force succeeded. In all four project.assets.json graphs each listed package resolves at its recorded version for net11.0. No restore diagnostics.",
+    "For each release, matched the group 2 GitLab NuGet source, nuspec ID, version, producer revision and https://gitlab.xnata.com/gzdkh/services/<service>.git repository. Verified SHA-256 against the registry inventory for each nupkg and its zipped and restored lib/net11.0/<package>.dll. No other target framework under lib or ref.",
+    "The digest check rejected separate zeroed expected archive and DLL digests for DKH.ReviewService.Contracts 2.0.0. No cached package was changed.",
+    "The API assets graph contains 94 libraries before and after. Only the 13 version pairs below changed in the library key set. Reversing those version strings reproduces the protected main central manifest byte for byte.",
+    "dotnet build DKH.McpGateway.slnx -c Release --no-restore passed with zero warnings and errors.",
+    "dotnet test DKH.McpGateway.slnx -c Release --no-build --no-restore passed 1007 unit and 17 HTTP integration tests. Zero failures and skips.",
+    "SearchPresenceReceivingTests passed for omitted and explicit default values, existing scope and storefront gates and bounded RPC routing. McpHttpSurfaceAuthorizationTests passed for missing or invalid keys, forbidden admin access and disabled or unbound storefronts.",
+    "dotnet format DKH.McpGateway.slnx --verify-no-changes --no-restore passed."
+  ],
+  "releases": {
+    "DKH.BroadcastService.Contracts": {
+      "previous": "1.1.0",
+      "version": "2.0.0",
+      "producer_commit": "8d70b65fd19376d8d667de24a7b33d0c375e1a7d",
+      "archive_sha256": "8b9b413ac7aae8b18d4a785c58ed7fe0960caf2fe081b14ec39354588ae1ad77",
+      "assembly_sha256": "31722e5162dee4dcf1252e8b012844697fa766f8445e0f1c26c44e5af08fcc30"
+    },
+    "DKH.CustomsService.Contracts": {
+      "previous": "2.1.0",
+      "version": "3.0.0",
+      "producer_commit": "3dd98d614a64867ee59e6448e23f382d330fa249",
+      "archive_sha256": "7930d7ab77caec995fdaf748e608f2057e1d30541d5b1423b6638c43f6ddb798",
+      "assembly_sha256": "eac31455cbf58a5c3ee94694594ecc7144b2815c1761f6f92fbc525bcd3ddcb9"
+    },
+    "DKH.EngagementService.Contracts": {
+      "previous": "1.8.0",
+      "version": "2.0.0",
+      "producer_commit": "11ab729457711a56d2d0c12f6721e2190f92bf3c",
+      "archive_sha256": "8707861f4b4d9af01f6071c1ce1b02e776a8dce023c7dd88026551534e361dc9",
+      "assembly_sha256": "867dba749b8370775e949a588417230bde5000e1fc394e7cede1bfff9134eb4f"
+    },
+    "DKH.MediaService.Contracts": {
+      "previous": "1.14.0",
+      "version": "2.0.0",
+      "producer_commit": "7dba812d371c1d2415e09d20a227cc80532e642d",
+      "archive_sha256": "d0794a9ee224a8541ec4d3dac1bccd28a3732328c635156d3afb63495f76a5c6",
+      "assembly_sha256": "be7485fa0247ba9fc463ea841a0c45145d9862190c3bfd04df8efc232a73fdcf"
+    },
+    "DKH.NotificationService.Contracts": {
+      "previous": "1.7.0",
+      "version": "2.0.0",
+      "producer_commit": "d7f49877083ed0ad9653055c45ecbbc36c7bfcf8",
+      "archive_sha256": "136e3d647d557d10e436a1a3ee1e68ef15febc9cad2426c31a2cc1a09627dc12",
+      "assembly_sha256": "cd5b8db4730a07726404bfcc56255a7fd8565712319b96e84a7e5723af0746ec"
+    },
+    "DKH.PrintService.Contracts": {
+      "previous": "0.2.0",
+      "version": "0.3.0",
+      "producer_commit": "bd644304e320e53809d90e7ac92b3bc21ecd5b78",
+      "archive_sha256": "b40617e382645c353de2fbfde665cbb4bbeffacfbb24ebc6e00ab171bddc19fb",
+      "assembly_sha256": "4e47d45ec7f1721b7c1a353f94df3a9d9d1b8b6d0ee6091d639ce4d81c9dcdaa"
+    },
+    "DKH.ProductRequestService.Contracts": {
+      "previous": "1.0.0",
+      "version": "2.0.0",
+      "producer_commit": "220ab298a0fe09019fbc62fa5b1ed70245185b45",
+      "archive_sha256": "fe59cd076f9fedd9792237f0a5b239c9b67e3a0693c8fc36c4f103006e8c950e",
+      "assembly_sha256": "261970764d8b5b18fc6b4b9a4a01e56d036bdffc190426ec3c0d2209a7779e9c"
+    },
+    "DKH.ReviewService.Contracts": {
+      "previous": "1.8.0",
+      "version": "2.0.0",
+      "producer_commit": "c15a956a25dbb439fb2f37d81d6d561d6220f72d",
+      "archive_sha256": "18624d3048ed09b7312d8f5c2a81691ada419dbd637184bdbae2a48a879a2676",
+      "assembly_sha256": "cfe2d580d21e2b9cad6579209e79724f626ce184542d991eb3748d5e27ee4556"
+    },
+    "DKH.SearchService.Contracts": {
+      "previous": "1.12.0",
+      "version": "2.0.0",
+      "producer_commit": "c1e3a5975a17e54c979a8097dc809f387226ec9e",
+      "archive_sha256": "2520ef4ab6413196b7d84c71173555488de19772f01add8a4e36270a281202fe",
+      "assembly_sha256": "ef9cce13673f0e9873bfca08cd4c6844143f3c00b1e86dc255716c46e982eb9c"
+    },
+    "DKH.StaffService.Contracts": {
+      "previous": "0.6.0",
+      "version": "0.7.0",
+      "producer_commit": "c14861c726be7fdef0d0497dbb497c148e4e1ccc",
+      "archive_sha256": "f2797332fc91f74cb20ec71811adca83261e93cc0fc41050b71f883b5bcfcd7a",
+      "assembly_sha256": "91c996d607c51b5dfa2eccced4e1ac08c0384a70c6bcf0f9a1252fd09f90e452"
+    },
+    "DKH.SubscriptionService.Contracts": {
+      "previous": "1.4.0",
+      "version": "2.0.0",
+      "producer_commit": "80a5032f8ebf2c39c79e76f2459b87b15b90b377",
+      "archive_sha256": "af1b9d42c5c702a7e8bd68ad533fa7396cff37f25f45cd041b07e699c03bd441",
+      "assembly_sha256": "74d16c5aedffadd63f4065895f96a8c8efa06aa264de0b880eb0eae369b2b1d2"
+    },
+    "DKH.TelegramBotService.Contracts": {
+      "previous": "1.55.0",
+      "version": "4.0.0",
+      "producer_commit": "dfbf9f57c34b985e3f4d3017f891324b6d991683",
+      "archive_sha256": "79c5b4346409c91b58d94f3bc8964ad572023990d462788bfe1c1ab6a70bfd6d",
+      "assembly_sha256": "e1c0f845344dd64cd56d862b904016283203b97cdc50e5cce32da7e290482cf9"
+    },
+    "DKH.TelegramClientService.Contracts": {
+      "previous": "1.0.0",
+      "version": "2.0.0",
+      "producer_commit": "0d7b8784ee13f1d51a3f7377c50c157f207995f5",
+      "archive_sha256": "be1d958cdf8164e4c477f60348cc77d370f5e71befc5fdd64cc8715009ca9f45",
+      "assembly_sha256": "429c769638ceaa7bd4950501ea189d50ca68bf93ba425a1b943c2afff248a9b8"
+    }
+  }
+}
