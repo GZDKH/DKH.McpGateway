@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "70fa57f55bd6bd156f35648a2d9727cffb50e0f6",
+  "reviewed_blobs": {
+    "Directory.Packages.props": "3a09c17600d472addd6eeffc185040279118724d",
+    "docs/evidence/mcp-net11-contracts-40.json": "7790a6c654ce5779d782bfd963d380e4369e7854",
+    "openspec/changes/consume-net11-contracts-wave-one/existing-implementation.json": "168159b989cf611d08b80a624041eed5e1c2cfa7"
+  },
+  "checks": [
+    {
+      "name": "SDK release identity",
+      "result": "passed",
+      "evidence": "All 13 official archive, extracted assembly and source identities matched across four projects. No Platform version, feed, CI or credentials changed. Digest mismatches failed verification. See docs/evidence/mcp-net11-contracts-40.json."
+    },
+    {
+      "name": "Gateway authorization and storefront boundaries",
+      "result": "passed",
+      "evidence": "No gateway code, auth policy or routing configuration changed. SearchPresenceReceivingTests and McpHttpSurfaceAuthorizationTests cover denied access, scope and response presence across the upgraded consumer. All 1024 tests passed. See docs/evidence/mcp-net11-contracts-40.json."
+    }
+  ]
+}

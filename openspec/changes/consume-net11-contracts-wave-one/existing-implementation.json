@@ -1,0 +1,250 @@
+{
+  "evidence_state": "related_or_literal_evidence_found",
+  "queries": [
+    "DKH.SearchService.Contracts",
+    "DKH.Notify",
+    "DKH.ReviewService.Contracts",
+    "A7.1",
+    "CompilerCommonPackageInputAdmission"
+  ],
+  "repositories": [
+    {
+      "literal_matches": [
+        {
+          "line": 30,
+          "path": "DKH.McpGateway.Application/DKH.McpGateway.Application.csproj",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 1,
+          "path": "DKH.McpGateway.Application/Tools/Common/ProductSearchProjection.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 1,
+          "path": "DKH.McpGateway.Application/Tools/Common/ScopedProductSearch.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 2,
+          "path": "DKH.McpGateway.Application/Tools/Common/ScopedProductSearch.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 1,
+          "path": "DKH.McpGateway.Application/Tools/Products/SearchProductsTool.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 2,
+          "path": "DKH.McpGateway.Application/Tools/Products/SearchProductsTool.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 3,
+          "path": "DKH.McpGateway.Application/Tools/StorefrontPublic/StorefrontRecommendProductsTool.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 4,
+          "path": "DKH.McpGateway.Application/Tools/StorefrontPublic/StorefrontRecommendProductsTool.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 2,
+          "path": "DKH.McpGateway.Application/Tools/StorefrontPublic/StorefrontSearchProductsTool.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 3,
+          "path": "DKH.McpGateway.Application/Tools/StorefrontPublic/StorefrontSearchProductsTool.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 45,
+          "path": "Directory.Packages.props",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 7,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Products/SearchPresenceReceivingTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 8,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Products/SearchPresenceReceivingTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 12,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Products/SearchPresenceReceivingTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 13,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Products/SearchPresenceReceivingTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 2,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Products/SearchProductsToolTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 3,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Products/SearchProductsToolTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 6,
+          "path": "tests/DKH.McpGateway.Tests/Tools/StorefrontPublic/StorefrontRecommendProductsToolTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 7,
+          "path": "tests/DKH.McpGateway.Tests/Tools/StorefrontPublic/StorefrontRecommendProductsToolTests.cs",
+          "query": "DKH.SearchService.Contracts"
+        },
+        {
+          "line": 39,
+          "path": "DKH.McpGateway.Api/DKH.McpGateway.Api.csproj",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 22,
+          "path": "DKH.McpGateway.Application/DKH.McpGateway.Application.csproj",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 61,
+          "path": "DKH.McpGateway.Application/GrpcEndpointsRegistration.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 62,
+          "path": "DKH.McpGateway.Application/GrpcEndpointsRegistration.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 100,
+          "path": "DKH.McpGateway.Application/GrpcEndpointsRegistration.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 2,
+          "path": "DKH.McpGateway.Application/Tools/DataExchange/ReviewDataTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 3,
+          "path": "DKH.McpGateway.Application/Tools/DataExchange/ReviewDataTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 4,
+          "path": "DKH.McpGateway.Application/Tools/DataExchange/ReviewDataTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 5,
+          "path": "DKH.McpGateway.Application/Tools/DataExchange/ReviewDataTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 7,
+          "path": "DKH.McpGateway.Application/Tools/DataExchange/ReviewDataTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 8,
+          "path": "DKH.McpGateway.Application/Tools/DataExchange/ReviewDataTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 2,
+          "path": "DKH.McpGateway.Application/Tools/Reviews/ProductReviewRankingTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 1,
+          "path": "DKH.McpGateway.Application/Tools/Reviews/ReviewStatsTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 1,
+          "path": "DKH.McpGateway.Application/Tools/Reviews/ReviewSummaryTool.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 37,
+          "path": "Directory.Packages.props",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 3,
+          "path": "tests/DKH.McpGateway.Tests/Tools/DataExchange/ReviewDataToolTests.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 5,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Reviews/ReviewToolTests.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 6,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Reviews/ReviewToolTests.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 7,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Reviews/ReviewToolTests.cs",
+          "query": "DKH.ReviewService.Contracts"
+        },
+        {
+          "line": 8,
+          "path": "tests/DKH.McpGateway.Tests/Tools/Reviews/ReviewToolTests.cs",
+          "query": "DKH.ReviewService.Contracts"
+        }
+      ],
+      "path": "gateways/DKH.McpGateway",
+      "ref": "70fa57f55bd6bd156f35648a2d9727cffb50e0f6",
+      "related_refs": [],
+      "related_worktrees": [
+        {
+          "HEAD": "4d5312bcfe98bdb67c3037eb97fd9d6c603cf82e",
+          "branch": "main",
+          "worktree": "gateways/DKH.McpGateway"
+        }
+      ],
+      "repo": "DKH.McpGateway",
+      "revision": "70fa57f55bd6bd156f35648a2d9727cffb50e0f6",
+      "truncated": {
+        "literal_matches": false,
+        "related_refs": false,
+        "related_worktrees": false
+      }
+    }
+  ],
+  "required_decision": [
+    "new",
+    "extend",
+    "fix",
+    "integrate",
+    "no-op"
+  ],
+  "schema_version": 1,
+  "scope": "provided-repositories-at-named-git-ref",
+  "still_required": [
+    "inspect relevant matches and semantic equivalents",
+    "check GitLab issues and merge requests",
+    "check public contracts, events, packages, migrations, tests, and consumers",
+    "check additional repositories when the capability may cross boundaries"
+  ],
+  "summary": {
+    "literal_matches": 39,
+    "related_refs": 0,
+    "related_worktrees": 1,
+    "repos_checked": 1
+  },
+  "warning": "Zero literal matches are not proof that the capability is absent. Do not plan or code until the remaining checks support an explicit decision."
+}
