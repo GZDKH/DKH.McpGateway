@@ -17,5 +17,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\DKH.McpGateway.Api\DKH.McpGateway.Api.csproj"/>
     <ProjectReference Include="..\..\DKH.McpGateway.Application\DKH.McpGateway.Application.csproj"/>
+    <Compile Include="../Support/GrpcTestHelpers.cs" Link="Infrastructure/GrpcTestHelpers.cs"/>
   </ItemGroup>
 </Project>

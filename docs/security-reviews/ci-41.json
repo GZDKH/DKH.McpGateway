@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "cca737741da7fdd7924fd4019e6555a087fbfe16",
+  "reviewed_blobs": {
+    ".gitlab-ci.yml": "f1fa47873e5499fb68ad0cd118d09a1dd4812e15",
+    "tests/Support/GrpcTestHelpers.cs": "cb2160e8dd99ef53b466698a1d769c7eafb34a2c",
+    "tests/DKH.McpGateway.IntegrationTests/DKH.McpGateway.IntegrationTests.csproj": "8d479bfd8ff57bbe0581cd8cf010ca3b01a2fa69",
+    "tests/DKH.McpGateway.Tests/DKH.McpGateway.Tests.csproj": "87957c70ed030cf7ebbd09f29a33ee1fdeb390cc"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "CI Lint accepted the DKH.McpGateway service configuration with the pin 47b484b0189357cd979505e7e35698f4bacdff4a. Explicit MR overlay preserves both job scripts. Both job definitions resolve to the existing prepared SDK. The MR config check overlaps the build. No credentials or delivery rules changed."
+    },
+    {
+      "result": "passed",
+      "evidence": "Git replay on cca737741da7fdd7924fd4019e6555a087fbfe16 after moving the shared helper selected one integration class for tests/DKH.McpGateway.IntegrationTests/Auth/McpHttpSurfaceAuthorizationTests.cs. Local Release execution passed 14 native tests with no skipped outcomes."
+    },
+    {
+      "result": "passed",
+      "evidence": "tests/DKH.McpGateway.Tests/Infrastructure/GrpcTestHelpers.cs moved without source changes to tests/Support/GrpcTestHelpers.cs. Git replay confirmed full coverage on edits to the helper, startup or central package definitions. Each project compiles the same linked source exactly once."
+    },
+    {
+      "result": "passed",
+      "evidence": "Format replay for an isolated tests/DKH.McpGateway.Tests/Auth/McpToolSurfaceTests.cs edit returned only that path. The explicit MR overlay includes release_output pack, a build-test artifact dependency and release_output use with compilation fallback."
+    }
+  ]
+}
