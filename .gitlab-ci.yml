@@ -5,8 +5,8 @@ include:
   - project: 'gzdkh/infra/DKH.Infrastructure'
     file: '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: '1ed18ee80bb8cadf0c270e92b31b14c4d563379e'
-    file: '/ci-cd/gitlab/dotnet-service.gitlab-ci.yml'
+    ref: '47b484b0189357cd979505e7e35698f4bacdff4a'
+    file: '/ci-cd/gitlab/dotnet-service-reuse.gitlab-ci.yml'
 
 .dotnet11-toolchain:
   image: mcr.microsoft.com/dotnet/sdk:11.0.101@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831

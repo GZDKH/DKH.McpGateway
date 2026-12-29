@@ -21,7 +21,7 @@ dotnet run --project DKH.McpGateway.Api
 Install SDK **11.0.101**. `global.json` disables SDK roll-forward and prerelease
 selection. Builds target **.NET 11 and C# 15**, with the recommended .NET 11
 analyzers. Shared CI and Docker use immutable .NET 11 image references, and CI
-pins the EF CLI to 11.0.0. The HTTP integration suite uses TestHost 11. Platform
+pins the EF CLI to 11.0.1. The HTTP integration suite uses TestHost 11. Platform
 and downstream contract package versions continue to follow their producer CI.
 
 ```bash
@@ -35,3 +35,12 @@ Docker reuses Infrastructure's temporary authenticated restore helper, with
 BuildKit secrets on both restore stages. The final image uses .NET and ASP.NET
 11.0.1. The upgrade preserves MCP authorization, tenant isolation, the OAuth
 resource, routes and downstream configuration.
+
+## Merge request checks
+
+The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/47b484b0189357cd979505e7e35698f4bacdff4a/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
+The native job verifies the same pipeline's Release output before testing.
+An unusable handoff falls back to compilation. Shared build inputs retain
+full coverage. Confirm actual execution in the integration report.
+
+Link the same `tests/Support/GrpcTestHelpers.cs` from both test projects. Keeping a helper inside a sibling suite makes the compiler inputs ambiguous to the selector. Keep its content, namespace and logical link name unchanged. A shared fixture edit retains both suites.
