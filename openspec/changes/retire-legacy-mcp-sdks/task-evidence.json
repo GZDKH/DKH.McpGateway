@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "delivery_owner": "itprodavets",
+  "stage": "implementation",
+  "task_file": "tasks.md",
+  "next_action": "Obtain independent reviews, full local qualification and mandatory CI before authorized integration and protected main verification.",
+  "tasks": {
+    "1.1": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/mcp-net11-contracts-42.json"
+        }
+      ]
+    },
+    "1.2": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/mcp-net11-contracts-42.json"
+        }
+      ]
+    },
+    "2.1": {
+      "state": "pending",
+      "reason": "Independent review, full qualification and MR gates pending."
+    },
+    "2.2": {
+      "state": "pending",
+      "reason": "Authorized merge and protected main rollout pending."
+    }
+  }
+}

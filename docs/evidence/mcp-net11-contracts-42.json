@@ -1,0 +1,176 @@
+{
+  "issue": "gzdkh/gateways/DKH.McpGateway#42",
+  "base_sha": "5ac0be6e7b9a3bdfae95f38643ba20d61c09cab8",
+  "central_versions_blob": "ff361a1a656556e59ea63acf2dd1cd42ca2ee420",
+  "sdk": "11.0.101",
+  "framework": "net11.0",
+  "checks": [
+    "Baseline 5ac0be6e selected 14 DKH .NET 10 assets including Commerce via Cart. Assistant 1.8.0 also shipped both targets. The updated graph selects 29 service SDKs for net11.0 across all four projects with no DKH net10.0 runtime assets. The API still selects 94 libraries.",
+    "Verified exact NuGet versions from the GitLab group 2 feed in two isolated caches. Each archive and its net11.0 assembly matched the SHA-256 below. Checked the service repository and source revision in each nuspec, the registry file identity and size and successful publish-contracts jobs for protected main. ProductCatalog publication 275123 succeeded independently of its manual deployment.",
+    "Used the built API runtimeconfig.json and deps.json to load 8216 exported service SDK types and inspect 659 protobuf file descriptors. Four SDK references to ProductCatalog 7.0.0.0 resolved to 7.1.0.0. Cart selected Commerce 2.0.0.0.",
+    "Release build of DKH.McpGateway.slnx passed with zero errors or warnings. dotnet test -c Release --no-restore --no-build ran 1007 unit and 17 HTTP integration tests with no failures or skips. dotnet format --no-restore --verify-no-changes passed.",
+    "McpHttpSurfaceAuthorizationTests covered missing keys, storefront visibility and denial of admin tools. SearchPresenceReceivingTests preserved absence semantics. No tool, endpoint, authorization or infrastructure code changed."
+  ],
+  "releases": {
+    "DKH.ApiManagementService.Contracts": {
+      "previous": "1.10.0",
+      "version": "2.0.0",
+      "producer_commit": "27453a2fe304e6eebe40dca0293bfc1874e3401c",
+      "publication_job": 273587,
+      "package_id": 32222,
+      "file_id": 63020,
+      "archive_sha256": "dc091684b2a68898f4f5f229cbe4dcb841a26d3a9a5b8b1fec73e6a5d4a64878",
+      "assembly_sha256": "d256972eeb92b418e9f2c75263fc3a82b1e8afa451a0f4d54e3fa791ac503e80"
+    },
+    "DKH.AssistantService.Contracts": {
+      "previous": "1.8.0",
+      "version": "2.0.0",
+      "producer_commit": "f0e1ec2050012b9710e4a6e4da6a4795ff6354ae",
+      "publication_job": 273788,
+      "package_id": 32243,
+      "file_id": 63041,
+      "archive_sha256": "eea26bcb59bdeb52c4cf3502d178ed2d53061acf568d45fc75c31ed856506f90",
+      "assembly_sha256": "36041cdb4504b5561ca0662191e87ac30a2fa1dc7d7831584ce916342a5a1d32"
+    },
+    "DKH.CartService.Contracts": {
+      "previous": "1.35.0",
+      "version": "2.0.0",
+      "producer_commit": "50f578613a5af7c1ffab8fe38f2f091b3b55c27a",
+      "publication_job": 276932,
+      "package_id": 32296,
+      "file_id": 63096,
+      "archive_sha256": "49bf735b768db12ff2dd6c4d964afae26761132ed55e746c687d49cafbbb06d6",
+      "assembly_sha256": "80a53cc2ab32acabd3afed4b522745545e7522f80d6f1818277d20e458c46ba2"
+    },
+    "DKH.CommerceNetworkService.Contracts": {
+      "previous": "1.55.0",
+      "version": "2.0.0",
+      "producer_commit": "6f204f8b44bf10bee6e1f1ab9362f8eaa94f4f17",
+      "publication_job": 274064,
+      "package_id": 32258,
+      "file_id": 63056,
+      "archive_sha256": "85c15ba5ce61f1877412a3256b653da0373834f4ec1963de4785d46d48046001",
+      "assembly_sha256": "7914c3e09981fbe1922c30f87f9a7ea98294461fbfedbd82118753bb2c91e0cd"
+    },
+    "DKH.CounterpartyService.Contracts": {
+      "previous": "1.44.1",
+      "version": "2.1.0",
+      "producer_commit": "0a93f951647fb6518fc4d787934ff3ef8c0de6a1",
+      "publication_job": 275064,
+      "package_id": 32271,
+      "file_id": 63071,
+      "archive_sha256": "bbb86bd6758b298f1c9a862a1a2255e35a30e7fe992a16c250422087c1f4bc5d",
+      "assembly_sha256": "c1a9398e17d79ba62fa665bbe7a334c4d158f62def47b77a72a484b2f868dbe5"
+    },
+    "DKH.CustomerService.Contracts": {
+      "previous": "1.13.0",
+      "version": "2.0.0",
+      "producer_commit": "0af6c5876464116693cd3c74fdd9fc86e25aae20",
+      "publication_job": 273554,
+      "package_id": 32220,
+      "file_id": 63018,
+      "archive_sha256": "e5b6fb1963ac25c3931dd2a0ee666b5517391fa7bad56e6ef34425f34da71fe1",
+      "assembly_sha256": "c244af13cad6593d1f6397e9b1546875bcb26804ece23f33ae449a3da5200a92"
+    },
+    "DKH.DeliveryService.Contracts": {
+      "previous": "1.22.0",
+      "version": "2.0.0",
+      "producer_commit": "81a805bbe7fd7d33eae69e51194cd6f799c7666c",
+      "publication_job": 273811,
+      "package_id": 32248,
+      "file_id": 63046,
+      "archive_sha256": "c3ae6f870c1785cb49d92e408d5b460feae67ced036c4319c21b6e800b5c11c0",
+      "assembly_sha256": "d6a9a696c2bddf7fd64c2f577d0f9e01245a24155656d67cbe8768af4cecde6c"
+    },
+    "DKH.InventoryService.Contracts": {
+      "previous": "1.23.0",
+      "version": "2.0.0",
+      "producer_commit": "d93adbe6260812741387fb70f477a409b787a66e",
+      "publication_job": 273661,
+      "package_id": 32231,
+      "file_id": 63029,
+      "archive_sha256": "94e25d8e1d29c9f9f263f484b95def8399f7024556efb286446cd48d34daac9f",
+      "assembly_sha256": "d87c0091df6d426ad16da7cc51dabb309d2da26a8184089c14bf34419caef3b9"
+    },
+    "DKH.LogisticsService.Contracts": {
+      "previous": "3.5.0",
+      "version": "4.0.0",
+      "producer_commit": "04999e505d13c7049324d66a3f3b129727dc5e8f",
+      "publication_job": 273498,
+      "package_id": 32215,
+      "file_id": 63013,
+      "archive_sha256": "1933fec99bce52f16f1ebdbe9513b50082cb54345cd2d1b49a2cbc5ef5bb9de6",
+      "assembly_sha256": "aed98b30a36d9775c52f99d6775d441a5ec69e4a604994ab3bbc086396123228"
+    },
+    "DKH.OrderService.Contracts": {
+      "previous": "1.41.0",
+      "version": "2.0.0",
+      "producer_commit": "07c354bd4a6f147c8504cbbdc8311e9947d9ae28",
+      "publication_job": 273801,
+      "package_id": 32246,
+      "file_id": 63044,
+      "archive_sha256": "9e8584fc3c5ffaca849c69a445454bd51d2a184923517edc15a902024249178d",
+      "assembly_sha256": "30bdb8510c06dbf554988723005c88b6c63754de0d08e02919dc6a595b8422e0"
+    },
+    "DKH.PaymentService.Contracts": {
+      "previous": "0.37.0",
+      "version": "0.37.0",
+      "producer_commit": "d58c8ab399119912e60d842ecbf1fa7fca207420",
+      "publication_job": 273704,
+      "package_id": 32236,
+      "file_id": 63034,
+      "archive_sha256": "6cb9a0be4cdfa0d9ba144ef9be7c0d5e347cf00a40b1688889ed8ee6cee4941c",
+      "assembly_sha256": "e61776e9e5935e022c39786b15cabef5f02d6b0c67087da2bf32bd1c5e90567e"
+    },
+    "DKH.ProcurementService.Contracts": {
+      "previous": "0.28.0",
+      "version": "2.0.0",
+      "producer_commit": "af25b882181d73fa2c785365419f69c9ee8e5899",
+      "publication_job": 273972,
+      "package_id": 32255,
+      "file_id": 63053,
+      "archive_sha256": "52c97499a1b8039d1de8ce4625a417d7e87eaf38941b5f7db6aa51fa2a6a1c72",
+      "assembly_sha256": "a94c63ee52b1c441289add0f71b798cba926fb4a72bbe1da6d29c07d6f735872"
+    },
+    "DKH.ProductCatalogService.Contracts": {
+      "previous": "6.14.0",
+      "version": "7.1.0",
+      "producer_commit": "bf71114a109865d26cd4e87f28cb75fd69767921",
+      "publication_job": 275123,
+      "package_id": 32279,
+      "file_id": 63079,
+      "archive_sha256": "0f33c05f0543978ef1f681f65d52b16d962fc6820fc7eeb80e4df2882f28ab1c",
+      "assembly_sha256": "90866ff8e8d2504bf86faaf02f97d92667061232194d485e3dfad017714e5657"
+    },
+    "DKH.ReferenceService.Contracts": {
+      "previous": "3.2.0",
+      "version": "4.0.0",
+      "producer_commit": "718998cf0ce860d60d159a23bb9afcb58c830742",
+      "publication_job": 273576,
+      "package_id": 32224,
+      "file_id": 63022,
+      "archive_sha256": "7d7118f8072f07428e3c58909d54acddddbc113dbdfb46f7f899adebd564ced4",
+      "assembly_sha256": "fde0fb8eb14e272c9fe215c79a8ea5b7d13ee3fcd103becfd1ee8ef78f7f0d70"
+    },
+    "DKH.StorefrontService.Contracts": {
+      "previous": "2.108.0",
+      "version": "5.0.0",
+      "producer_commit": "2afcf71d18a4de8b1769c7cb5ef9a51af415de71",
+      "publication_job": 273742,
+      "package_id": 32240,
+      "file_id": 63038,
+      "archive_sha256": "0d6e607ebaa34d4bb006026f0751e1c3b5c78c69ec24d2a0f120a9c9d9cd7121",
+      "assembly_sha256": "697e1344ba7528919b29edef56552101e9f386943f3fd23c2d3a71e5d1522702"
+    },
+    "DKH.WarehouseService.Contracts": {
+      "previous": "1.7.0",
+      "version": "2.0.0",
+      "producer_commit": "17e5627375c30386d84535933702fe5c6fcfda8e",
+      "publication_job": 273518,
+      "package_id": 32217,
+      "file_id": 63015,
+      "archive_sha256": "05fd81eb5fb915e06433f3725295e3e17ce584c235b1ebbae00070f2ea7b9796",
+      "assembly_sha256": "cf974257e2c86f57aec33aa2b468f63e74af1a54547cb42db08dff224fb3ef7a"
+    }
+  }
+}
