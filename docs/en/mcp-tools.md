@@ -316,15 +316,15 @@ Counterparty tools expose the DKH.CounterpartyService identity, media/document, 
 | `reject_verification` | RejectVerificationTool.cs | Reject a verification attempt |
 | `list_verification_attempts` | ListVerificationAttemptsTool.cs | List verification attempts |
 | `get_counterparty_business_relationship` | GetCounterpartyBusinessRelationshipTool.cs | Get the derived business relationship snapshot |
-| `activate_partner_relationship` | PartnerRelationshipTools.cs | Activate a partner relationship |
-| `suspend_partner_relationship` | PartnerRelationshipTools.cs | Suspend a partner relationship |
-| `reactivate_partner_relationship` | PartnerRelationshipTools.cs | Reactivate a partner relationship |
-| `terminate_partner_relationship` | PartnerRelationshipTools.cs | Terminate a partner relationship |
-| `update_partner_relationship_terms` | PartnerRelationshipTools.cs | Update commercial relationship terms |
-| `get_partner_relationship` | PartnerRelationshipTools.cs | Get a partner relationship by ID |
-| `list_partner_relationships_by_counterparty` | PartnerRelationshipTools.cs | List partner relationship history for a counterparty |
-| `get_counterparty_balance` | CounterpartyFinancialTools.cs | Get AP balance rows |
-| `get_counterparty_financial_dashboard` | CounterpartyFinancialTools.cs | Get the financial dashboard projection |
+| `activate_partner_relationship` | ActivatePartnerRelationshipTool.cs | Activate a partner relationship |
+| `suspend_partner_relationship` | SuspendPartnerRelationshipTool.cs | Suspend a partner relationship |
+| `reactivate_partner_relationship` | ReactivatePartnerRelationshipTool.cs | Reactivate a partner relationship |
+| `terminate_partner_relationship` | TerminatePartnerRelationshipTool.cs | Terminate a partner relationship |
+| `update_partner_relationship_terms` | UpdatePartnerRelationshipTermsTool.cs | Update commercial relationship terms |
+| `get_partner_relationship` | GetPartnerRelationshipTool.cs | Get a partner relationship by ID |
+| `list_partner_relationships_by_counterparty` | ListPartnerRelationshipsByCounterpartyTool.cs | List partner relationship history for a counterparty |
+| `get_counterparty_balance` | GetCounterpartyBalanceTool.cs | Get AP balance rows |
+| `get_counterparty_financial_dashboard` | GetCounterpartyFinancialDashboardTool.cs | Get the financial dashboard projection |
 
 ### Staff (16 tools)
 
@@ -332,22 +332,22 @@ Staff tools expose the DKH.StaffService employee, department, onboarding, workin
 
 | Tool | File | Description |
 | ---- | ---- | ----------- |
-| `get_employee` | StaffTools.cs | Get an employee by ID with employee PII omitted |
-| `list_employees` | StaffTools.cs | List employees with optional filters and PII omitted |
-| `get_employee_by_keycloak_user_id` | StaffTools.cs | Look up an employee by Keycloak user ID without echoing the lookup key |
-| `get_department` | StaffTools.cs | Get a department by ID |
-| `list_departments` | StaffTools.cs | List departments |
-| `get_onboarding_checklist` | StaffTools.cs | Get an onboarding checklist by ID |
-| `get_employee_onboarding_checklist` | StaffTools.cs | Get an employee onboarding checklist |
-| `open_working_shift` | StaffTools.cs | Open a working shift |
-| `close_working_shift` | StaffTools.cs | Close a working shift |
-| `get_current_working_shift` | StaffTools.cs | Get the current working shift for an employee and module |
-| `list_active_working_shifts` | StaffTools.cs | List active working shifts |
-| `open_cashier_shift` | StaffTools.cs | Open a cashier shift |
-| `close_cashier_shift` | StaffTools.cs | Close a cashier shift |
-| `get_current_cashier_shift` | StaffTools.cs | Get the current cashier shift for an employee |
-| `list_active_cashier_shifts` | StaffTools.cs | List active cashier shifts |
-| `list_device_presences` | StaffTools.cs | List device presence records |
+| `get_employee` | GetEmployeeTool.cs | Get an employee by ID with employee PII omitted |
+| `list_employees` | ListEmployeesTool.cs | List employees with optional filters and PII omitted |
+| `get_employee_by_keycloak_user_id` | GetEmployeeByKeycloakUserIdTool.cs | Look up an employee by Keycloak user ID without echoing the lookup key |
+| `get_department` | GetDepartmentTool.cs | Get a department by ID |
+| `list_departments` | ListDepartmentsTool.cs | List departments |
+| `get_onboarding_checklist` | GetOnboardingChecklistTool.cs | Get an onboarding checklist by ID |
+| `get_employee_onboarding_checklist` | GetEmployeeOnboardingChecklistTool.cs | Get an employee onboarding checklist |
+| `open_working_shift` | OpenWorkingShiftTool.cs | Open a working shift |
+| `close_working_shift` | CloseWorkingShiftTool.cs | Close a working shift |
+| `get_current_working_shift` | GetCurrentWorkingShiftTool.cs | Get the current working shift for an employee and module |
+| `list_active_working_shifts` | ListActiveWorkingShiftsTool.cs | List active working shifts |
+| `open_cashier_shift` | OpenCashierShiftTool.cs | Open a cashier shift |
+| `close_cashier_shift` | CloseCashierShiftTool.cs | Close a cashier shift |
+| `get_current_cashier_shift` | GetCurrentCashierShiftTool.cs | Get the current cashier shift for an employee |
+| `list_active_cashier_shifts` | ListActiveCashierShiftsTool.cs | List active cashier shifts |
+| `list_device_presences` | ListDevicePresencesTool.cs | List device presence records |
 
 ### Engagement (17 tools)
 
