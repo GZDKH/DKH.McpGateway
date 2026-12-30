@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "5ac0be6e7b9a3bdfae95f38643ba20d61c09cab8",
+  "reviewed_blobs": {
+    "docs/evidence/mcp-net11-contracts-42.json": "6448fef021badddbf23bc135a04a1bd38fa47ca6"
+  },
+  "checks": [
+    {
+      "name": "Verified SDK identities",
+      "result": "passed",
+      "evidence": "docs/evidence/mcp-net11-contracts-42.json records two isolated restores, registry files and assembly hashes. Payment 0.37.0 was verified unchanged."
+    },
+    {
+      "name": "MCP access and tenant scope",
+      "result": "passed",
+      "evidence": "McpHttpSurfaceAuthorizationTests passed including StorefrontKey_CannotInvoke_AdminTool_ByNameAsync and StorefrontKey_ListTools_ReturnsOnlyPublicStorefrontToolsAsync. No changes to authorization, endpoint configuration or secrets."
+    }
+  ]
+}
