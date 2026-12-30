@@ -35,27 +35,41 @@ public static class StorefrontSearchProductsTool
 
         pageSize = Math.Clamp(pageSize, 1, 100);
 
-        var products = new List<object>();
-        long totalFound = 0;
-        foreach (var catalogSeoName in catalogSeoNames)
+        var responses = await StorefrontScope.ForEachCatalogBoundedAsync(
+            catalogSeoNames,
+            (catalogSeoName, ct) =>
+            {
+                var filterBy = TypesenseFilterBuilder.Create()
+                    .CatalogSeo(catalogSeoName)
+                    .LanguageCode(languageCode)
+                    .Build();
+
+                return ScopedProductSearch.ExecuteAsync(
+                    searchClient, query, filterBy, 1, pageSize, semanticSearch, ct);
+            },
+            cancellationToken);
+
+        var totalFound = 0L;
+        var projectedCapacity = Math.Min(pageSize, responses.Sum(static r => r.Products.Count));
+        List<object> products = [with(capacity: projectedCapacity)];
+        foreach (var response in responses)
         {
-            var filterBy = TypesenseFilterBuilder.Create()
-                .CatalogSeo(catalogSeoName)
-                .LanguageCode(languageCode)
-                .Build();
-
-            var response = await ScopedProductSearch.ExecuteAsync(
-                searchClient, query, filterBy, 1, pageSize, semanticSearch, cancellationToken);
-
             totalFound += response.Found;
-            products.AddRange(response.Products.Select(static product => ProductSearchProjection.Create(product)));
+            if (products.Count < pageSize)
+            {
+                var remaining = pageSize - products.Count;
+                foreach (var product in response.Products.Take(remaining))
+                {
+                    products.Add(ProductSearchProjection.Create(product));
+                }
+            }
         }
 
         var result = new
         {
             totalCount = totalFound,
             pageSize,
-            products = products.Take(pageSize),
+            products,
         };
 
         return JsonSerializer.Serialize(result, McpJsonDefaults.Options);

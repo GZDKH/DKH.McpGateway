@@ -28,28 +28,30 @@ public static class StorefrontGetCategoryTreeTool
         var catalogSeoNames = await StorefrontScope.ResolveCatalogSeoNamesAsync(
             apiKeyContext, gate, storefrontCatalogClient, catalogClient, languageCode, cancellationToken);
 
-        var catalogs = new List<object>();
-        foreach (var catalogSeoName in catalogSeoNames)
-        {
-            var request = new GetCategoryTreeRequest
+        var catalogs = await StorefrontScope.ForEachCatalogBoundedAsync(
+            catalogSeoNames,
+            async (catalogSeoName, ct) =>
             {
-                CatalogSeoName = catalogSeoName,
-                LanguageCode = languageCode,
-            };
+                var request = new GetCategoryTreeRequest
+                {
+                    CatalogSeoName = catalogSeoName,
+                    LanguageCode = languageCode,
+                };
 
-            if (maxDepth > 0)
-            {
-                request.MaxDepth = maxDepth;
-            }
+                if (maxDepth > 0)
+                {
+                    request.MaxDepth = maxDepth;
+                }
 
-            var response = await categoryClient.GetCategoryTreeAsync(request, cancellationToken: cancellationToken);
+                var response = await categoryClient.GetCategoryTreeAsync(request, cancellationToken: ct);
 
-            catalogs.Add(new
-            {
-                catalogSeoName,
-                categories = response.RootCategories.Select(MapCategoryNode),
-            });
-        }
+                return (object)new
+                {
+                    catalogSeoName,
+                    categories = response.RootCategories.Select(MapCategoryNode),
+                };
+            },
+            cancellationToken);
 
         var result = new { catalogs };
         return JsonSerializer.Serialize(result, McpJsonDefaults.Options);

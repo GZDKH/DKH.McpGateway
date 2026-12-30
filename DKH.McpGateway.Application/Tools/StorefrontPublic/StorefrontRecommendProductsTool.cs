@@ -46,23 +46,29 @@ public static class StorefrontRecommendProductsTool
 
         // Query each of the storefront's catalogs and merge — the catalog filter on every call is the
         // isolation boundary, so recommendations stay inside the storefront's catalogs.
-        var recommendations = new List<RecommendationModel>();
-        foreach (var catalogSeoName in catalogSeoNames)
+        var responses = await StorefrontScope.ForEachCatalogBoundedAsync(
+            catalogSeoNames,
+            async (catalogSeoName, ct) =>
+            {
+                var filterBy = TypesenseFilterBuilder.Create()
+                    .CatalogSeo(catalogSeoName)
+                    .LanguageCode(languageCode)
+                    .Build();
+
+                return await searchClient.GetRecommendationsAsync(
+                    new GetRecommendationsRequest
+                    {
+                        ProductId = seedProductId,
+                        MaxResults = maxResults,
+                        FilterBy = filterBy,
+                    },
+                    cancellationToken: ct);
+            },
+            cancellationToken);
+
+        List<RecommendationModel> recommendations = [with(capacity: responses.Sum(static r => r.Recommendations.Count))];
+        foreach (var response in responses)
         {
-            var filterBy = TypesenseFilterBuilder.Create()
-                .CatalogSeo(catalogSeoName)
-                .LanguageCode(languageCode)
-                .Build();
-
-            var response = await searchClient.GetRecommendationsAsync(
-                new GetRecommendationsRequest
-                {
-                    ProductId = seedProductId,
-                    MaxResults = maxResults,
-                    FilterBy = filterBy,
-                },
-                cancellationToken: cancellationToken);
-
             recommendations.AddRange(response.Recommendations);
         }
 

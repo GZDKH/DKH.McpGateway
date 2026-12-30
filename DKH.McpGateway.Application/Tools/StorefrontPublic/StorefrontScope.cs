@@ -12,6 +12,8 @@ namespace DKH.McpGateway.Application.Tools.StorefrontPublic;
 /// </summary>
 internal static class StorefrontScope
 {
+    internal const int MaxCatalogFanOut = 4;
+
     /// <summary>
     /// Ensures the request carries a storefront-scoped key and returns its bound storefront id.
     /// </summary>
@@ -68,5 +70,38 @@ internal static class StorefrontScope
         return [.. detail.Catalogs
             .Select(static c => c.SeoName)
             .Where(static s => !string.IsNullOrEmpty(s))];
+    }
+
+    /// <summary>
+    /// Executes per-catalog downstream reads with bounded concurrency while preserving exact catalog ordering.
+    /// Single-catalog and empty-catalog storefronts execute without parallel scheduling overhead.
+    /// </summary>
+    public static async Task<TResult[]> ForEachCatalogBoundedAsync<TResult>(
+        IReadOnlyList<string> catalogSeoNames,
+        Func<string, CancellationToken, Task<TResult>> fetchAsync,
+        CancellationToken cancellationToken,
+        int maxConcurrency = MaxCatalogFanOut)
+    {
+        if (catalogSeoNames.Count == 0)
+        {
+            return [];
+        }
+
+        if (catalogSeoNames.Count == 1)
+        {
+            return [await fetchAsync(catalogSeoNames[0], cancellationToken)];
+        }
+
+        var results = new TResult[catalogSeoNames.Count];
+        await Parallel.ForEachAsync(
+            Enumerable.Range(0, catalogSeoNames.Count),
+            new ParallelOptions
+            {
+                MaxDegreeOfParallelism = Math.Clamp(maxConcurrency, 1, catalogSeoNames.Count),
+                CancellationToken = cancellationToken,
+            },
+            async (index, ct) => results[index] = await fetchAsync(catalogSeoNames[index], ct));
+
+        return results;
     }
 }
