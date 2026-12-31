@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "78b95889d73e068c036cf39c8a4d29650830e756",
+  "reviewed_blobs": {
+    ".gitlab-ci.yml": "4693a30ab2eee4aa8b322d16a20cb7f8af9071a9"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "Compared expanded GitLab jobs before and after adoption. Ordinary release and mandatory checks retained. No changes to credentials or release targets."
+    },
+    {
+      "result": "passed",
+      "evidence": "Expanded the CI-only path with GitLab CI Lint. Verified exclusion of publication and deployment and the mandatory diff check."
+    }
+  ]
+}

@@ -44,3 +44,12 @@ An unusable handoff falls back to compilation. Shared build inputs retain
 full coverage. Confirm actual execution in the integration report.
 
 Link the same `tests/Support/GrpcTestHelpers.cs` from both test projects. Keeping a helper inside a sibling suite makes the compiler inputs ambiguous to the selector. Keep its content, namespace and logical link name unchanged. A shared fixture edit retains both suites.
+
+### CI-only main pushes
+
+When only the root CI configuration and approved evidence change, the
+shared guard checks the diff and omits release jobs. Application changes
+retain the usual release process.
+
+On merge requests, the shared compact profile verifies the Release build
+before reuse and checks the Docker network on the selected build runner.
