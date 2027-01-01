@@ -1,3 +1,4 @@
+using DKH.McpGateway.Application.Errors;
 using DKH.Platform.Authentication.Keycloak;
 using Microsoft.AspNetCore.Authentication;
 using ModelContextProtocol.AspNetCore.Authentication;
@@ -51,30 +52,21 @@ internal static class McpOAuthAuthentication
     private static Uri GetPublicEndpoint(IConfiguration configuration)
     {
         var value = configuration[PublicEndpointKey];
-        if (string.IsNullOrWhiteSpace(value) ||
-            !Uri.TryCreate(value, UriKind.Absolute, out var endpoint) ||
-            (!endpoint.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
-             !endpoint.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) ||
-            !string.IsNullOrEmpty(endpoint.UserInfo) ||
-            !string.IsNullOrEmpty(endpoint.Query) ||
-            !string.IsNullOrEmpty(endpoint.Fragment))
+        if (!TryParseAbsoluteHttpUri(value, out var endpoint))
         {
-            throw new InvalidOperationException(
-                $"{PublicEndpointKey} must be an absolute HTTP(S) URL without user info, query, or fragment.");
+            throw McpGatewayErrors.PublicEndpointInvalidUrl(PublicEndpointKey);
         }
 
         if (!endpoint.AbsolutePath.Equals(McpGatewayEndpointRouting.HttpEndpoint, StringComparison.Ordinal) ||
-            value.EndsWith('/'))
+            value!.EndsWith('/'))
         {
-            throw new InvalidOperationException(
-                $"{PublicEndpointKey} must end with the exact canonical path {McpGatewayEndpointRouting.HttpEndpoint} without a trailing slash.");
+            throw McpGatewayErrors.PublicEndpointInvalidPath(PublicEndpointKey, McpGatewayEndpointRouting.HttpEndpoint);
         }
 
         if (endpoint.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
             !endpoint.IsLoopback)
         {
-            throw new InvalidOperationException(
-                $"{PublicEndpointKey} must use HTTPS outside loopback development.");
+            throw McpGatewayErrors.PublicEndpointHttpsRequired(PublicEndpointKey);
         }
 
         return endpoint;
@@ -102,28 +94,38 @@ internal static class McpOAuthAuthentication
         var realm = keycloak[nameof(PlatformKeycloakAuthOptions.Realm)];
         if (string.IsNullOrWhiteSpace(baseUrl) || string.IsNullOrWhiteSpace(realm))
         {
-            throw new InvalidOperationException(
-                $"{PlatformKeycloakAuthOptions.Section} must define AuthServerUrl and Realm for MCP OAuth metadata.");
+            throw McpGatewayErrors.KeycloakConfigRequired(PlatformKeycloakAuthOptions.Section);
         }
 
-        if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var parsedBaseUrl) ||
-            (!parsedBaseUrl.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
-             !parsedBaseUrl.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) ||
-            !string.IsNullOrEmpty(parsedBaseUrl.UserInfo) ||
-            !string.IsNullOrEmpty(parsedBaseUrl.Query) ||
-            !string.IsNullOrEmpty(parsedBaseUrl.Fragment))
+        if (!TryParseAbsoluteHttpUri(baseUrl, out var parsedBaseUrl))
         {
-            throw new InvalidOperationException(
-                $"{PlatformKeycloakAuthOptions.Section}:ExternalAuthServerUrl must be an absolute HTTP(S) URL without user info, query, or fragment.");
+            throw McpGatewayErrors.KeycloakExternalAuthUrlInvalid(PlatformKeycloakAuthOptions.Section);
         }
 
         if (parsedBaseUrl.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
             !parsedBaseUrl.IsLoopback)
         {
-            throw new InvalidOperationException(
-                $"{PlatformKeycloakAuthOptions.Section}:ExternalAuthServerUrl must use HTTPS outside loopback development.");
+            throw McpGatewayErrors.KeycloakExternalAuthHttpsRequired(PlatformKeycloakAuthOptions.Section);
         }
 
         return $"{baseUrl.TrimEnd('/')}/realms/{Uri.EscapeDataString(realm)}";
+    }
+
+    private static bool TryParseAbsoluteHttpUri(string? value, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Uri? uri)
+    {
+        uri = null;
+        if (string.IsNullOrWhiteSpace(value) ||
+            !Uri.TryCreate(value, UriKind.Absolute, out var parsed) ||
+            (!parsed.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
+             !parsed.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) ||
+            !string.IsNullOrEmpty(parsed.UserInfo) ||
+            !string.IsNullOrEmpty(parsed.Query) ||
+            !string.IsNullOrEmpty(parsed.Fragment))
+        {
+            return false;
+        }
+
+        uri = parsed;
+        return true;
     }
 }

@@ -1,6 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Text;
 using DKH.EngagementService.Contracts.Engagement.Models.V1;
 using Google.Protobuf.WellKnownTypes;
 
@@ -13,19 +12,14 @@ internal static class EngagementToolInput
         PropertyNameCaseInsensitive = true,
     };
 
-    internal static GuidValue ToGuid(string value) => new(value.Trim());
+    internal static GuidValue ToGuid(string value) => McpToolInput.ToGuid(value);
 
-    internal static GuidValue? ToGuidOrNull(string? value)
-        => string.IsNullOrWhiteSpace(value) ? null : new GuidValue(value.Trim());
+    internal static GuidValue? ToGuidOrNull(string? value) => McpToolInput.ToGuidOrNull(value);
 
-    internal static string? OptionalString(string? value)
-        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    internal static string? OptionalString(string? value) => McpToolInput.OptionalString(value);
 
     internal static bool Required(string? value, string fieldName, [NotNullWhen(false)] out string? error)
-    {
-        error = string.IsNullOrWhiteSpace(value) ? $"{fieldName} is required" : null;
-        return error is null;
-    }
+        => McpToolInput.Required(value, fieldName, out error);
 
     internal static Timestamp? ParseTimestamp(string? value)
         => string.IsNullOrWhiteSpace(value)
@@ -34,63 +28,15 @@ internal static class EngagementToolInput
 
     internal static TEnum ParseOptionalEnum<TEnum>(string? value, out string? error)
         where TEnum : struct, System.Enum
-    {
-        error = null;
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return default;
-        }
-
-        if (TryParseEnum<TEnum>(value, out var parsed))
-        {
-            return parsed;
-        }
-
-        error = $"{typeof(TEnum).Name} value is invalid";
-        return default;
-    }
+        => McpToolInput.ParseOptionalEnum<TEnum>(value, out error);
 
     internal static TEnum ParseRequiredEnum<TEnum>(string? value, string fieldName, out string? error)
         where TEnum : struct, System.Enum
-    {
-        error = null;
-        if (!TryParseEnum<TEnum>(value, out var parsed) || EqualityComparer<TEnum>.Default.Equals(parsed, default))
-        {
-            error = $"{fieldName} is invalid";
-            return default;
-        }
-
-        return parsed;
-    }
+        => McpToolInput.ParseRequiredEnum<TEnum>(value, fieldName, out error);
 
     internal static bool TryParseEnum<TEnum>(string? value, out TEnum parsed)
         where TEnum : struct, System.Enum
-    {
-        parsed = default;
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return false;
-        }
-
-        if (System.Enum.TryParse(value.Trim(), ignoreCase: true, out parsed))
-        {
-            return true;
-        }
-
-        var normalized = NormalizeEnumToken(value);
-        foreach (var enumName in System.Enum.GetNames<TEnum>())
-        {
-            var normalizedEnumName = NormalizeEnumToken(enumName);
-            if (string.Equals(normalizedEnumName, normalized, StringComparison.OrdinalIgnoreCase) ||
-                normalized.EndsWith(normalizedEnumName, StringComparison.OrdinalIgnoreCase))
-            {
-                parsed = System.Enum.Parse<TEnum>(enumName);
-                return true;
-            }
-        }
-
-        return false;
-    }
+        => McpToolInput.TryParseEnum(value, out parsed);
 
     internal static FormSchemaModel? ParseSchema(string? schemaJson, out string? error)
     {
@@ -176,20 +122,6 @@ internal static class EngagementToolInput
             error = "answersJson must be a JSON array";
             return [];
         }
-    }
-
-    private static string NormalizeEnumToken(string value)
-    {
-        var builder = new StringBuilder(value.Length);
-        foreach (var c in value)
-        {
-            if (char.IsLetterOrDigit(c))
-            {
-                builder.Append(char.ToUpperInvariant(c));
-            }
-        }
-
-        return builder.ToString();
     }
 
     private sealed record FormSchemaDto(FormSectionDto[]? Sections);

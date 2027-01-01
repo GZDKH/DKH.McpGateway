@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using DKH.CounterpartyService.Contracts.Counterparty.Models.v1;
 using Google.Protobuf.Collections;
 using Google.Protobuf.WellKnownTypes;
@@ -8,16 +7,14 @@ namespace DKH.McpGateway.Application.Tools.Counterparty;
 
 internal static class CounterpartyToolInput
 {
-    internal static GuidValue ToGuid(string value) => new(value.Trim());
+    internal static GuidValue ToGuid(string value) => McpToolInput.ToGuid(value);
 
-    internal static GuidValue? ToGuidOrNull(string? value)
-        => string.IsNullOrWhiteSpace(value) ? null : new GuidValue(value.Trim());
+    internal static GuidValue? ToGuidOrNull(string? value) => McpToolInput.ToGuidOrNull(value);
 
     internal static PaginationRequest Page(int page, int pageSize)
         => new() { Page = Math.Max(page, 1), PageSize = Math.Clamp(pageSize, 1, 100) };
 
-    internal static string? OptionalString(string? value)
-        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    internal static string? OptionalString(string? value) => McpToolInput.OptionalString(value);
 
     internal static Timestamp? ParseTimestamp(string? value)
     {
@@ -31,50 +28,11 @@ internal static class CounterpartyToolInput
 
     internal static bool TryParseEnum<TEnum>(string? value, out TEnum parsed)
         where TEnum : struct, System.Enum
-    {
-        parsed = default;
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return false;
-        }
-
-        if (System.Enum.TryParse(value.Trim(), ignoreCase: true, out parsed))
-        {
-            return true;
-        }
-
-        var normalized = NormalizeEnumToken(value);
-        foreach (var enumName in System.Enum.GetNames<TEnum>())
-        {
-            var normalizedEnumName = NormalizeEnumToken(enumName);
-            if (string.Equals(normalizedEnumName, normalized, StringComparison.OrdinalIgnoreCase) ||
-                normalized.EndsWith(normalizedEnumName, StringComparison.OrdinalIgnoreCase))
-            {
-                parsed = System.Enum.Parse<TEnum>(enumName);
-                return true;
-            }
-        }
-
-        return false;
-    }
+        => McpToolInput.TryParseEnum(value, out parsed);
 
     internal static TEnum ParseOptionalEnum<TEnum>(string? value, out string? error)
         where TEnum : struct, System.Enum
-    {
-        error = null;
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return default;
-        }
-
-        if (TryParseEnum<TEnum>(value, out var parsed))
-        {
-            return parsed;
-        }
-
-        error = $"{typeof(TEnum).Name} value is invalid";
-        return default;
-    }
+        => McpToolInput.ParseOptionalEnum<TEnum>(value, out error);
 
     internal static LocalizedText? ParseLocalizedText(string? input, string fieldName, bool required, out string? error)
     {
@@ -262,20 +220,6 @@ internal static class CounterpartyToolInput
             error = "capabilitiesJson must be a JSON object";
             return null;
         }
-    }
-
-    private static string NormalizeEnumToken(string value)
-    {
-        var builder = new StringBuilder(value.Length);
-        foreach (var c in value)
-        {
-            if (char.IsLetterOrDigit(c))
-            {
-                builder.Append(char.ToUpperInvariant(c));
-            }
-        }
-
-        return builder.ToString();
     }
 
     private static string? GetString(JsonElement root, string name)
