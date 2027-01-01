@@ -53,7 +53,7 @@
     <PackageVersion Include="DKH.EngagementService.Contracts" Version="2.0.0"/>
     <PackageVersion Include="DKH.AssistantService.Contracts" Version="2.0.0"/>
     <PackageVersion Include="DKH.ProductRequestService.Contracts" Version="2.0.0"/>
-    <PackageVersion Include="DKH.BroadcastService.Contracts" Version="2.0.0"/>
+    <PackageVersion Include="DKH.BroadcastService.Contracts" Version="2.1.0"/>
     <PackageVersion Include="DKH.PrintService.Contracts" Version="0.3.0"/>
     <PackageVersion Include="DKH.MediaService.Contracts" Version="2.0.0"/>
     <PackageVersion Include="DKH.NotificationService.Contracts" Version="2.0.0"/>

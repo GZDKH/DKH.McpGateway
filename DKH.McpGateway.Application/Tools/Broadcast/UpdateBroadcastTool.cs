@@ -76,6 +76,6 @@ public static class UpdateBroadcastTool
 
         var model = await client.UpdateBroadcastAsync(request, cancellationToken: cancellationToken);
 
-        return JsonSerializer.Serialize(BroadcastMapper.MapBroadcast(model), McpJsonDefaults.Options);
+        return JsonSerializer.Serialize(BroadcastResponse.FromProto(model), McpJsonDefaults.Options);
     }
 }

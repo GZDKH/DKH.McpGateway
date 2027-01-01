@@ -24,6 +24,6 @@ public static class RetryBroadcastTool
             new RetryBroadcastRequest { Id = new GuidValue(broadcastId) },
             cancellationToken: cancellationToken);
 
-        return JsonSerializer.Serialize(BroadcastMapper.MapBroadcast(model), McpJsonDefaults.Options);
+        return JsonSerializer.Serialize(BroadcastResponse.FromProto(model), McpJsonDefaults.Options);
     }
 }

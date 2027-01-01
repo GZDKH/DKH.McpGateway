@@ -83,6 +83,6 @@ public static class CreateBroadcastTool
 
         var model = await client.CreateBroadcastAsync(request, cancellationToken: cancellationToken);
 
-        return JsonSerializer.Serialize(BroadcastMapper.MapBroadcast(model), McpJsonDefaults.Options);
+        return JsonSerializer.Serialize(BroadcastResponse.FromProto(model), McpJsonDefaults.Options);
     }
 }
