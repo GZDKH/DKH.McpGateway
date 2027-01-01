@@ -1,5 +1,8 @@
+using System.Net;
 using System.Text.Json.Nodes;
 using DKH.McpGateway.Api;
+using DKH.McpGateway.Application.Errors;
+using DKH.Platform;
 using DKH.Platform.Authentication.Keycloak;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -77,7 +80,7 @@ public sealed class McpOAuthAuthenticationTests
             "/.well-known/oauth-protected-resource/mcp",
             Uri.UriSchemeHttp,
             new HostString("dkh-mcp-gateway", 5013));
-        context.Connection.RemoteIpAddress = System.Net.IPAddress.Parse("10.10.10.200");
+        context.Connection.RemoteIpAddress = IPAddress.Parse("10.10.10.200");
         context.Request.Headers["X-Forwarded-For"] = "203.0.113.10";
         context.Request.Headers["X-Forwarded-Proto"] = Uri.UriSchemeHttps;
         context.Request.Headers["X-Forwarded-Host"] = "thetea.app";
@@ -111,7 +114,7 @@ public sealed class McpOAuthAuthenticationTests
             "/.well-known/oauth-protected-resource/mcp",
             Uri.UriSchemeHttp,
             new HostString("dkh-mcp-gateway", 5013));
-        context.Connection.RemoteIpAddress = System.Net.IPAddress.Parse(remoteAddress);
+        context.Connection.RemoteIpAddress = IPAddress.Parse(remoteAddress);
         context.Request.Headers["X-Forwarded-For"] = "203.0.113.10";
         context.Request.Headers["X-Forwarded-Proto"] = forwardedScheme;
         context.Request.Headers["X-Forwarded-Host"] = forwardedHost;
@@ -182,35 +185,66 @@ public sealed class McpOAuthAuthenticationTests
     }
 
     [Theory]
-    [InlineData("not-a-url")]
-    [InlineData("https://user:pass@auth.thetea.app")]
-    [InlineData("https://auth.thetea.app?tenant=dkh")]
-    [InlineData("http://auth.thetea.app")]
-    public void AddMcpOAuthAuthentication_InvalidExternalAuthServerUrl_FailsClosed(string value)
+    [InlineData("not-a-url", McpGatewayErrorCodes.KeycloakExternalAuthUrlInvalid, McpGatewayErrorMessageKeys.KeycloakExternalAuthUrlInvalid)]
+    [InlineData("https://user:pass@auth.thetea.app", McpGatewayErrorCodes.KeycloakExternalAuthUrlInvalid, McpGatewayErrorMessageKeys.KeycloakExternalAuthUrlInvalid)]
+    [InlineData("https://auth.thetea.app?tenant=dkh", McpGatewayErrorCodes.KeycloakExternalAuthUrlInvalid, McpGatewayErrorMessageKeys.KeycloakExternalAuthUrlInvalid)]
+    [InlineData("http://auth.thetea.app", McpGatewayErrorCodes.KeycloakExternalAuthHttpsRequired, McpGatewayErrorMessageKeys.KeycloakExternalAuthHttpsRequired)]
+    public void AddMcpOAuthAuthentication_InvalidExternalAuthServerUrl_FailsClosed(
+        string value,
+        string expectedErrorCode,
+        string expectedMessageKey)
     {
         var configuration = CreateConfiguration(value);
         var services = new ServiceCollection();
 
         var action = () => services.AddMcpOAuthAuthentication(configuration);
 
-        action.Should().Throw<InvalidOperationException>();
+        var ex = action.Should().Throw<PlatformException>().Which;
+        ex.ErrorCode.Should().Be(expectedErrorCode);
+        ex.MessageKey.Should().Be(expectedMessageKey);
+        ex.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
     }
 
     [Theory]
-    [InlineData("not-a-url")]
-    [InlineData("https://user:pass@thetea.app/mcp")]
-    [InlineData("https://thetea.app/mcp?tenant=dkh")]
-    [InlineData("http://thetea.app/mcp")]
-    [InlineData("https://thetea.app/mcp/")]
-    [InlineData("https://thetea.app/other")]
-    public void AddMcpOAuthAuthentication_InvalidPublicEndpoint_FailsClosed(string value)
+    [InlineData("not-a-url", McpGatewayErrorCodes.PublicEndpointInvalidUrl, McpGatewayErrorMessageKeys.PublicEndpointInvalidUrl)]
+    [InlineData("https://user:pass@thetea.app/mcp", McpGatewayErrorCodes.PublicEndpointInvalidUrl, McpGatewayErrorMessageKeys.PublicEndpointInvalidUrl)]
+    [InlineData("https://thetea.app/mcp?tenant=dkh", McpGatewayErrorCodes.PublicEndpointInvalidUrl, McpGatewayErrorMessageKeys.PublicEndpointInvalidUrl)]
+    [InlineData("http://thetea.app/mcp", McpGatewayErrorCodes.PublicEndpointHttpsRequired, McpGatewayErrorMessageKeys.PublicEndpointHttpsRequired)]
+    [InlineData("https://thetea.app/mcp/", McpGatewayErrorCodes.PublicEndpointInvalidPath, McpGatewayErrorMessageKeys.PublicEndpointInvalidPath)]
+    [InlineData("https://thetea.app/other", McpGatewayErrorCodes.PublicEndpointInvalidPath, McpGatewayErrorMessageKeys.PublicEndpointInvalidPath)]
+    public void AddMcpOAuthAuthentication_InvalidPublicEndpoint_FailsClosed(
+        string value,
+        string expectedErrorCode,
+        string expectedMessageKey)
     {
         var configuration = CreateConfiguration("https://auth.thetea.app", value);
         var services = new ServiceCollection();
 
         var action = () => services.AddMcpOAuthAuthentication(configuration);
 
-        action.Should().Throw<InvalidOperationException>();
+        var ex = action.Should().Throw<PlatformException>().Which;
+        ex.ErrorCode.Should().Be(expectedErrorCode);
+        ex.MessageKey.Should().Be(expectedMessageKey);
+        ex.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+    }
+
+    [Fact]
+    public void AddMcpOAuthAuthentication_MissingKeycloakConfig_FailsClosedWithCanonicalCode()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                [McpOAuthAuthentication.PublicEndpointKey] = "https://thetea.app/mcp"
+            })
+            .Build();
+        var services = new ServiceCollection();
+
+        var action = () => services.AddMcpOAuthAuthentication(configuration);
+
+        var ex = action.Should().Throw<PlatformException>().Which;
+        ex.ErrorCode.Should().Be(McpGatewayErrorCodes.KeycloakConfigRequired);
+        ex.MessageKey.Should().Be(McpGatewayErrorMessageKeys.KeycloakConfigRequired);
+        ex.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
     }
 
     private static ServiceProvider CreateServices()

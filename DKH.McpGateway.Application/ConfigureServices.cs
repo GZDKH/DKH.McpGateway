@@ -1,3 +1,5 @@
+using DKH.McpGateway.Application.Errors;
+using DKH.Platform.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +16,7 @@ public static class ConfigureServices
     /// </summary>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
+        services.AddSingleton<IPlatformErrorMessageLocalizer>(McpGatewayErrorMessageCatalog.Localizer);
         services.AddMemoryCache();
         services.AddHttpContextAccessor();
         services.AddScoped<IApiKeyContext, HttpApiKeyContext>();

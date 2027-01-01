@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "delivery_owner": "itprodavets",
+  "stage": "draft",
+  "task_file": "tasks.md",
+  "next_action": "Complete independent review, qualify the MR, and verify protected main delivery.",
+  "tasks": {
+    "1.1": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "tests/DKH.McpGateway.Tests/Errors/McpGatewayErrorsTests.cs"
+        }
+      ]
+    },
+    "1.2": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "tests/DKH.McpGateway.Tests/Auth/McpOAuthAuthenticationTests.cs"
+        },
+        {
+          "kind": "test",
+          "path": "tests/DKH.McpGateway.Tests/Errors/McpGatewayErrorsTests.cs"
+        }
+      ]
+    },
+    "1.3": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "tests/DKH.McpGateway.Tests/Errors/McpGatewayErrorsTests.cs"
+        }
+      ]
+    },
+    "1.4": {
+      "state": "pending",
+      "reason": "Independent review, Ready CI qualification, and protected main delivery follow draft publication."
+    }
+  }
+}
