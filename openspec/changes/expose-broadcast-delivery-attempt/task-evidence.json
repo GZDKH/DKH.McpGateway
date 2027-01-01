@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "delivery_owner": "itprodavets",
+  "stage": "draft",
+  "task_file": "tasks.md",
+  "next_action": "Verify current source, independent reviews, integration and main deployment.",
+  "tasks": {
+    "1.1": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "tests/DKH.McpGateway.Tests/Tools/Broadcast/BroadcastToolTests.cs"
+        }
+      ]
+    },
+    "1.2": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "tests/DKH.McpGateway.Tests/Tools/Broadcast/BroadcastToolTests.cs"
+        },
+        {
+          "kind": "documentation",
+          "path": "docs/en/mcp-tools.md"
+        }
+      ]
+    },
+    "2.1": {
+      "state": "pending",
+      "reason": "Verification must cover the published commit."
+    },
+    "2.2": {
+      "state": "pending",
+      "reason": "Main and deployment follow integration."
+    }
+  }
+}

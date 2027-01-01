@@ -45,6 +45,43 @@ public sealed class BroadcastToolTests
         actual.Should().NotContain("report_delivery_result");
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetBroadcast_PreservesOptionalAttemptAndLegacyNullsAsync(bool claimed)
+    {
+        var model = Model();
+        var attemptId = Guid.NewGuid().ToString();
+        model.ParentBroadcastId = null;
+        if (claimed)
+        {
+            model.DeliveryAttemptId = new GuidValue(attemptId);
+        }
+
+        _client.GetBroadcastAsync(Arg.Is<GetBroadcastRequest>(r => r.Id.Value == BroadcastId),
+                Arg.Any<Metadata>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>())
+            .Returns(GrpcTestHelpers.CreateAsyncUnaryCall(model));
+        var json = Parse(await GetBroadcastTool.ExecuteAsync(ApiKeyContextMocks.ReadOnly(), _client, BroadcastId));
+
+        json.GetProperty("id").GetString().Should().Be(BroadcastId);
+        json.GetProperty("parentBroadcastId").ValueKind.Should().Be(JsonValueKind.Null);
+        json.GetProperty("externalMessageId").GetString().Should().Be(model.ExternalMessageId);
+        json.GetProperty("retryCount").GetInt32().Should().Be(model.RetryCount);
+        json.TryGetProperty("deliveryAttemptId", out var attempt).Should().Be(claimed);
+        if (claimed)
+        {
+            attempt.GetString().Should().Be(attemptId);
+        }
+    }
+
+    [Fact]
+    public async Task GetBroadcast_UnauthenticatedDoesNotCallServiceAsync()
+    {
+        var act = () => GetBroadcastTool.ExecuteAsync(ApiKeyContextMocks.Unauthenticated(), _client, BroadcastId);
+        await act.Should().ThrowAsync<UnauthorizedAccessException>();
+        _client.ReceivedCalls().Should().BeEmpty();
+    }
+
     [Fact]
     public async Task GetBroadcast_MissingId_ReturnsErrorAsync()
     {
@@ -60,7 +97,9 @@ public sealed class BroadcastToolTests
         {
             Metadata = new PaginationMetadata { TotalCount = 1, CurrentPage = 2, PageSize = 10 },
         };
-        response.Items.Add(Model(status: BroadcastStatus.Pending));
+        var model = Model(status: BroadcastStatus.Pending);
+        model.DeliveryAttemptId = GuidValue.FromGuid(Guid.NewGuid());
+        response.Items.Add(model);
 
         _client.ListBroadcastsAsync(Arg.Any<ListBroadcastsRequest>(), Arg.Any<Metadata>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>())
             .Returns(GrpcTestHelpers.CreateAsyncUnaryCall(response));
@@ -77,6 +116,7 @@ public sealed class BroadcastToolTests
         json.GetProperty("totalCount").GetInt32().Should().Be(1);
         json.GetProperty("page").GetInt32().Should().Be(2);
         json.GetProperty("pageSize").GetInt32().Should().Be(10);
+        json.GetProperty("items")[0].GetProperty("deliveryAttemptId").GetString().Should().Be(model.DeliveryAttemptId.Value);
         json.GetProperty("items")[0].GetProperty("targetConfig").GetString()
             .Should().Be(/*lang=json,strict*/ """{"channel":"news"}""");
 

@@ -417,6 +417,8 @@ ProductRequest tools expose the DKH.ProductRequestService request CRUD and statu
 
 ### Broadcast (7 tools)
 
+Responses containing a broadcast include `deliveryAttemptId` only when the producer supplies field 20 from DKH.BroadcastService.Contracts 2.1.0. It identifies the current attempt independently of the provider message ID and retry count. Existing nullable properties keep their original JSON representation. An attempt ID grants no authority to submit a delivery result.
+
 Broadcast tools expose the DKH.BroadcastService broadcast CRUD and schedule/cancel/retry surface. `targetConfig` describes audience/channel configuration and is retained; no email, phone, or name fields are present. `ReportDeliveryResult` is intentionally excluded because it is an internal delivery callback.
 
 | Tool | File | Description |

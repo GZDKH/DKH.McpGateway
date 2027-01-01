@@ -50,7 +50,7 @@ public static class ListBroadcastsTool
 
         return JsonSerializer.Serialize(new
         {
-            items = response.Items.Select(BroadcastMapper.MapBroadcast),
+            items = response.Items.Select(BroadcastResponse.FromProto),
             totalCount = response.Metadata?.TotalCount ?? 0,
             page = response.Metadata?.CurrentPage ?? 1,
             pageSize = response.Metadata?.PageSize ?? (pageSize ?? 20),
