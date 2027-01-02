@@ -38,7 +38,7 @@ resource, routes and downstream configuration.
 
 ## Merge request checks
 
-The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/47b484b0189357cd979505e7e35698f4bacdff4a/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
+The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/ffca73b6fe45f387b2bf96de9390ef06959732d9/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
 The native job verifies the same pipeline's Release output before testing.
 An unusable handoff falls back to compilation. Shared build inputs retain
 full coverage. Confirm actual execution in the integration report.
@@ -51,5 +51,11 @@ When only the root CI configuration and approved evidence change, the
 shared guard checks the diff and omits release jobs. Application changes
 retain the usual release process.
 
-On merge requests, the shared compact profile verifies the Release build
+On merge requests, the shared CI v2 gateway profile verifies the Release build
 before reuse and checks the Docker network on the selected build runner.
+
+### Docker packaging
+
+Local image builds require registry read access to the digest-pinned
+Infrastructure package helper image. The runtime copies dependencies first
+and application files last. The base stage stays first for Visual Studio fast mode.

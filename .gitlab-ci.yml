@@ -3,19 +3,12 @@ include:
     ref: '908a896176514fc70c1b7933bda47e52aca31e0d'
     file: '/ci/openspec-evidence.gitlab-ci.yml'
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    file: '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
+    ref: &v2 'ffca73b6fe45f387b2bf96de9390ef06959732d9'
+    file: '/ci-cd/gitlab/v2/dotnet-gateway.yml'
+    inputs:
+      compose_service_name: 'mcp-gateway'
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: '47b484b0189357cd979505e7e35698f4bacdff4a'
-    file: '/ci-cd/gitlab/dotnet-service-reuse.gitlab-ci.yml'
-    rules:
-      - if: '$CI_PIPELINE_SOURCE != "merge_request_event"'
-  - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: &ci_profile 'e5fe09d7f1211500a9903a5dd9f3fb2b78c02dd4'
-    file: '/ci-cd/gitlab/dotnet/compact-native.yml'
-    rules:
-      - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-  - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: *ci_profile
+    ref: *v2
     file: '/ci-cd/gitlab/dotnet/ci-only.yml'
 
 .dotnet11-toolchain:
@@ -25,9 +18,6 @@ include:
   image: !reference [.dotnet11-toolchain, image]
   variables:
     DKH_DOTNET_EF_VERSION: "11.0.1"
-
-variables:
-  COMPOSE_SERVICE_NAME: "mcp-gateway"
 
 # Preserve the approved project18 omit-empty-generic decision under the installed
 # immutable source-publication router. Existing TestServer/HTTP tests remain in

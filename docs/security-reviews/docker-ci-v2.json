@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "fdb338aa4f421670327ba056efa3fbedea966ed3",
+  "reviewed_blobs": {
+    ".gitlab-ci.yml": "1d8e2c804ee82316b686e3ee5f1a4028ff148a3b",
+    "DKH.McpGateway.Api/Dockerfile": "5a3b00edf9ff872debcc0395fee2ee71fda8bd89",
+    ".docker-scripts/configure-github-nuget.sh": "deleted",
+    ".docker-scripts/configure-gitlab-nuget.sh": "deleted",
+    ".docker-scripts/configure-npm-registry.sh": "deleted",
+    ".docker-scripts/configure-nuget-auth.sh": "deleted",
+    ".docker-scripts/configure-nuget-restore.sh": "deleted",
+    ".docker-scripts/configure-nuget-sources.sh": "deleted"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "All six deleted package scripts match Infrastructure ffca73b6 by blob ID. Only the helper data is copied into the SDK stage. The first base stage, secret mounts, two authenticated restores, runtime identity, port and entrypoint are unchanged."
+    },
+    {
+      "result": "passed",
+      "evidence": "GitLab CI Lint preserved the five normal main jobs and returned only three checks for the verification-only overlay. The service-specific native rules are byte-identical. The v2 gateway profile retains Release handoff and requires the integration job to succeed when applicable."
+    },
+    {
+      "result": "passed",
+      "evidence": "Published linux-x64 using ReadyToRun. The verified split yields 51 dependencies and 52 application files. Recombination preserves paths, SHA256, modes and symlink targets for all 103 files. No application code, tool registration, middleware or permissions changed."
+    }
+  ]
+}
