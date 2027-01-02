@@ -39,7 +39,7 @@
     <PackageVersion Include="DKH.TelegramClientService.Contracts" Version="2.0.0"/>
     <PackageVersion Include="DKH.ApiManagementService.Contracts" Version="2.0.0"/>
     <PackageVersion Include="DKH.InventoryService.Contracts" Version="2.0.0"/>
-    <PackageVersion Include="DKH.CartService.Contracts" Version="2.0.0"/>
+    <PackageVersion Include="DKH.CartService.Contracts" Version="2.1.0"/>
     <PackageVersion Include="DKH.PaymentService.Contracts" Version="0.37.0"/>
     <PackageVersion Include="DKH.SubscriptionService.Contracts" Version="2.0.0"/>
     <PackageVersion Include="DKH.SearchService.Contracts" Version="2.0.0"/>
